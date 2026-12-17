@@ -1,0 +1,244 @@
+/* =========================================================
+   KpiCard / KpiGrid — TA_v1_53 ".kpi-v2" tile (v1.49 + v1.50)
+   Tinted icon column | label + count as one centred block.
+   64px tall, 56px icon column, no border, tone only in icon column.
+   Uses --hx-* tokens from shared/theme/shell.css (fallbacks inline).
+   ========================================================= */
+
+/* ---- Grid ---- */
+.hx-kpis {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--hx-kpi-cols, 5), minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 16px 20px;
+}
+
+/* ---- Tile ---- */
+.hx-kpi {
+  /* tone: brand (default) */
+  --kt-bg: var(--hx-b-050, #eef2f7);
+  --kt-bd: var(--hx-b-100, #dae4ef);
+  --kt-tx: var(--hx-b-800, #223b53);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: minmax(8px, 1fr) auto auto minmax(8px, 1fr);
+  min-width: 0;
+  min-height: 64px;
+  overflow: hidden;
+  background: var(--hx-surface, #faf9f6);
+  border: 0;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgba(34, 59, 83, 0.05),
+    0 8px 20px -12px rgba(34, 59, 83, 0.18);
+  font-family: var(--theme-font-family, "Host Grotesk", system-ui, sans-serif);
+  transition: box-shadow 150ms ease;
+}
+.hx-kpi--ok {
+  --kt-bg: #f0f9f4;
+  --kt-bd: #a2ddbb;
+  --kt-tx: #187d42;
+}
+.hx-kpi--wa {
+  --kt-bg: #fef8ee;
+  --kt-bd: #fbd699;
+  --kt-tx: #986207;
+}
+.hx-kpi--da {
+  --kt-bg: #fef1f1;
+  --kt-bd: #faa8a8;
+  --kt-tx: #c62727;
+}
+.hx-kpi--sl {
+  --kt-bg: var(--hx-surface-2, #f1f3f6);
+  --kt-bd: var(--hx-line, #d6dae1);
+  --kt-tx: var(--hx-tx-2, #3d4653);
+}
+
+/* Icon column — full height, tinted, soft tone edge on the right */
+.hx-kpi-icon {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--kt-bg);
+  box-shadow: inset -6px 0 8px -6px var(--kt-bd);
+  color: var(--kt-tx);
+}
+.hx-kpi-icon svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+/* Label — row 2 */
+.hx-kpi-label {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  padding: 0 12px 0 14px;
+  color: var(--hx-tx, #1e2228);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Count — row 3 */
+.hx-kpi-bot {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+  padding: 0 12px 0 14px;
+}
+.hx-kpi-count {
+  color: var(--hx-b-800, #223b53);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Optional muted word after the count ("Available") and a soft pill pushed to the right ("Used 2") */
+.hx-kpi-unit {
+  color: var(--hx-tx-2, #5b6472);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.hx-kpi-pill {
+  margin-left: auto;
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--hx-surface-2, #f1efe9);
+  color: var(--hx-tx, #1e2228);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hx-kpi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Compact six-across row (Start dashboard) ---- */
+.hx-kpis[data-cols="6"] { gap: 12px; }
+.hx-kpis[data-cols="6"] .hx-kpi { grid-template-columns: 44px minmax(0, 1fr); border-radius: 16px; }
+.hx-kpis[data-cols="6"] .hx-kpi-icon { padding: 6px; }
+.hx-kpis[data-cols="6"] .hx-kpi-icon svg { width: 20px; height: 20px; flex-basis: 20px; }
+.hx-kpis[data-cols="6"] .hx-kpi-label,
+.hx-kpis[data-cols="6"] .hx-kpi-bot { padding: 0 10px; }
+.hx-kpis[data-cols="6"] .hx-kpi-label { font-size: 13px; line-height: 17px; }
+.hx-kpis[data-cols="6"] .hx-kpi-bot { gap: 0 6px; }
+.hx-kpis[data-cols="6"] .hx-kpi-count { font-size: 20px; line-height: 26px; }
+.hx-kpis[data-cols="6"] .hx-kpi-unit { font-size: 12px; }
+.hx-kpis[data-cols="6"] .hx-kpi { min-height: 76px; }
+.hx-kpis[data-cols="6"] .hx-kpi-bot { flex-wrap: nowrap; align-items: center; }
+.hx-kpis[data-cols="6"] .hx-kpi-count { flex: none; white-space: nowrap; }
+.hx-kpis[data-cols="6"] .hx-kpi-unit { flex: none; white-space: nowrap; }
+.hx-kpis[data-cols="6"] .hx-kpi-pill { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 1px 8px; font-size: 11.5px; line-height: 18px; }
+
+/* Lifted card row (StatCards lift), as on My Leave: the band grows only when such a row is on screen,
+   leaving ~36px clear under the subtitle; the cards dip ~20px into the band's lower edge. */
+.hrms-page:has(.hx-kpis--lift) > .hx-band { padding-bottom: 56px; }
+.hrms-page:has(.hx-kpis--lift) > .hx-band + .fbody { position: relative; z-index: 2; margin-top: -58px; }
+.fbody .hx-kpis.hx-kpis--lift { margin: 0 18px 18px; gap: 18px; }
+.fbody .dash > .hx-kpis.hx-kpis--lift { margin-bottom: 4px; }
+.hx-kpis.hx-kpis--lift .hx-kpi { min-height: 92px; border-radius: 20px; grid-template-columns: 54px minmax(0, 1fr); }
+.hx-kpis.hx-kpis--lift .hx-kpi-icon svg { width: 22px; height: 22px; flex-basis: 22px; }
+.hx-kpis.hx-kpis--lift .hx-kpi-label { font-size: 14px; line-height: 18px; margin-bottom: 4px; }
+.hx-kpis.hx-kpis--lift .hx-kpi-label,
+.hx-kpis.hx-kpis--lift .hx-kpi-bot { padding: 0 12px 0 14px; }
+.hx-kpis.hx-kpis--lift .hx-kpi-count { font-size: 24px; line-height: 30px; }
+.hx-kpis.hx-kpis--lift .hx-kpi-bot { flex-wrap: nowrap; align-items: center; }
+.hx-kpis.hx-kpis--lift .hx-kpi-count,
+.hx-kpis.hx-kpis--lift .hx-kpi-unit { flex: none; white-space: nowrap; }
+.hx-kpis.hx-kpis--lift .hx-kpi-pill { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Clickable / active (filter tiles) ---- */
+.hx-kpi.is-clickable {
+  cursor: pointer;
+}
+.hx-kpi.is-clickable:hover {
+  box-shadow:
+    0 2px 4px rgba(34, 59, 83, 0.05),
+    0 16px 32px -16px rgba(34, 59, 83, 0.3);
+}
+.hx-kpi.is-clickable:focus-visible {
+  outline: 2px solid var(--kt-tx);
+  outline-offset: 2px;
+}
+.hx-kpi.is-active {
+  box-shadow:
+    0 0 0 2px var(--kt-tx),
+    0 8px 20px -12px rgba(34, 59, 83, 0.18);
+}
+
+/* ---- Responsive (same breakpoints as the HTML) ---- */
+@media (max-width: 1180px) {
+  .hx-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .hx-kpis {
+    margin: 0 0 20px;
+  }
+}
+@media (max-width: 640px) {
+  .hx-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hx-kpi {
+    min-height: 56px;
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .hx-kpi-label,
+  .hx-kpi-bot {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hx-kpi-count {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+@media (max-width: 420px) {
+  .hx-kpi {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .hx-kpi-icon {
+    padding: 4px;
+  }
+  .hx-kpi-icon svg {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+  }
+  .hx-kpi-label,
+  .hx-kpi-bot {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+@media (max-width: 340px) {
+  .hx-kpis {
+    grid-template-columns: 1fr;
+  }
+}

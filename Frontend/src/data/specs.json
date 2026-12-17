@@ -1,0 +1,606 @@
+{
+ "groups": [
+  "Start",
+  "Masters",
+  "Income tax masters",
+  "Monthly payroll run",
+  "Transactions",
+  "Other payments",
+  "Reports",
+  "Employee self service"
+ ],
+ "screens": [
+  {
+   "key": "login",
+   "group": "Start",
+   "title": "Sign in",
+   "id": "IP-00",
+   "desc": "Sign in with user ID, password and login location.",
+   "rules": [
+    "Login location lists only the units mapped to the user.",
+    "Captcha after the first failed attempt; OTP for the Approver.",
+    "Account locks after 5 failed attempts for 15 minutes."
+   ],
+   "api": "POST /auth",
+   "tables": "app_user, user_location",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "dash",
+   "group": "Start",
+   "title": "Home",
+   "id": "IP-01",
+   "desc": "Welcome page with the payroll modules for the role you are acting as.",
+   "rules": [
+    "Tiles open the payroll modules; modules outside payroll are shown dimmed.",
+    "Employees see only self-service tiles."
+   ],
+   "api": "GET /me",
+   "tables": "—",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "mss",
+   "group": "Start",
+   "title": "Manager Dashboard",
+   "id": "IP-02",
+   "desc": "To-do list, pending reminders, net pay by office and payroll cycle status.",
+   "rules": [
+    "To-do list counts the requests waiting for the current role.",
+    "Net pay by office uses the latest processed month.",
+    "Cycle status shows the current month's cycle per unit."
+   ],
+   "api": "GET /dashboard/manager",
+   "tables": "workflow_request, payroll_run, payroll_cycle",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "s-home",
+   "group": "Employee self service",
+   "title": "Employee Dashboard",
+   "id": "IP-03",
+   "desc": "Last net pay, FY earnings, my pending requests, attendance calendar and notices.",
+   "rules": [
+    "Shows the employee's own figures only.",
+    "Pending requests list advance, foreclosure and IT declaration requests not yet approved."
+   ],
+   "api": "GET /ess/home",
+   "tables": "payroll_run, workflow_request",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "myItd",
+   "group": "Employee self service",
+   "title": "My IT Declaration",
+   "id": "IP-04",
+   "desc": "Declare tax-saving investments, rent and other claims for the financial year.",
+   "rules": [
+    "Items come from the approved Chapter VI A, Section 10 and Section 24 masters.",
+    "A declared amount cannot exceed the item limit.",
+    "The declaration can be updated until it is approved; approved amounts apply to TDS."
+   ],
+   "api": "POST /ess/it-declaration",
+   "tables": "it_declaration",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-payrollType",
+   "group": "Masters",
+   "title": "Payroll Type",
+   "id": "IP-10",
+   "desc": "Payroll types (Permanent, Stipend, Deputation…) with cut-off and payout dates.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/payrollType",
+   "tables": "payrollType",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-salaryType",
+   "group": "Masters",
+   "title": "Salary Type",
+   "id": "IP-11",
+   "desc": "Salary patterns (IDA, CDA, Stipend…) per payroll type.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/salaryType",
+   "tables": "salaryType",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-paycode",
+   "group": "Masters",
+   "title": "Pay Code",
+   "id": "IP-12",
+   "desc": "Earning and deduction components (Basic, DA, HRA, CPF…).",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record.",
+    "Earning codes use 100–199 and deduction codes 200–299; the code and component type cannot change later."
+   ],
+   "api": "GET/POST /masters/paycode",
+   "tables": "paycode",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-salaryStructure",
+   "group": "Masters",
+   "title": "Salary Structure",
+   "id": "IP-13",
+   "desc": "Paycodes that make up the pay slip for each position, office and city class.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/salaryStructure",
+   "tables": "salaryStructure",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-costCenter",
+   "group": "Masters",
+   "title": "Cost Center",
+   "id": "IP-14",
+   "desc": "Cost centres for booking salary expense.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/costCenter",
+   "tables": "costCenter",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-advMaster",
+   "group": "Masters",
+   "title": "Advance Master",
+   "id": "IP-15",
+   "desc": "Advance types (Computer, Vehicle, Festival…) with interest and limits.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/advMaster",
+   "tables": "advMaster",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "itm",
+   "group": "Income tax masters",
+   "title": "Income Tax Slab Master",
+   "id": "IP-20",
+   "desc": "Tax slabs by regime and age band, professional tax by state, rebates and section limits.",
+   "rules": [
+    "Shows approved slabs only; changes go through Requests & approvals.",
+    "The calculator compares New and Old regime tax after the standard deduction.",
+    "Rebate u/s 87A: New Regime up to ₹12 lakh taxable, Old Regime up to ₹5 lakh."
+   ],
+   "api": "GET /masters/tax",
+   "tables": "it_slab, prof_tax, it_section",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-finYear",
+   "group": "Income tax masters",
+   "title": "Financial Year",
+   "id": "IP-21",
+   "desc": "Financial years and the standard deduction.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/finYear",
+   "tables": "finYear",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-itSlab",
+   "group": "Income tax masters",
+   "title": "Income Tax Slab",
+   "id": "IP-22",
+   "desc": "Tax slabs by regime, category and age band.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/itSlab",
+   "tables": "itSlab",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-profTax",
+   "group": "Income tax masters",
+   "title": "Professional Tax",
+   "id": "IP-23",
+   "desc": "State-wise professional tax on monthly gross.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/profTax",
+   "tables": "profTax",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-itSection",
+   "group": "Income tax masters",
+   "title": "Income Tax Section Master",
+   "id": "IP-24",
+   "desc": "Section-wise limits (80C, 80D, Section 10, 24…).",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/itSection",
+   "tables": "itSection",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-chapVIA",
+   "group": "Income tax masters",
+   "title": "Deduction Chapter VI A",
+   "id": "IP-25",
+   "desc": "Declarable Chapter VI A items with limits.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/chapVIA",
+   "tables": "chapVIA",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-sec10",
+   "group": "Income tax masters",
+   "title": "Exemption Section 10",
+   "id": "IP-26",
+   "desc": "Allowances exempt under Section 10.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/sec10",
+   "tables": "sec10",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-sec24",
+   "group": "Income tax masters",
+   "title": "Other Income - Section 24",
+   "id": "IP-27",
+   "desc": "House-property items under Section 24.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/sec24",
+   "tables": "sec24",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-itHRA",
+   "group": "Income tax masters",
+   "title": "Incometax HRA",
+   "id": "IP-28",
+   "desc": "HRA exemption % by regime and city type.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record."
+   ],
+   "api": "GET/POST /masters/itHRA",
+   "tables": "itHRA",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "cycles",
+   "group": "Monthly payroll run",
+   "title": "Payroll Cycles (Unit-wise)",
+   "id": "IP-30",
+   "desc": "Run the monthly payroll unit-wise through 19 steps in 8 phases, from attendance to payslips.",
+   "rules": [
+    "One cycle per unit, month and payroll type.",
+    "Steps run in order; a step with warnings needs remarks to proceed, a failed check blocks it.",
+    "“Run all pending checks” completes pre-payroll checks until one needs attention.",
+    "Authorisation is done by the Competent Authority (Approver).",
+    "Closing the cycle publishes payslips and locks the cycle."
+   ],
+   "api": "POST /payroll/cycles/{id}/steps/{n}",
+   "tables": "payroll_cycle, payroll_run",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "empSal",
+   "group": "Transactions",
+   "title": "Employee Salary Type",
+   "id": "IP-400",
+   "desc": "Map employees to a payroll type and salary type.",
+   "rules": [
+    "Only mapped employees are picked up by payroll processing."
+   ],
+   "api": "/payroll/empSal",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "empCC",
+   "group": "Transactions",
+   "title": "Employee Cost Center",
+   "id": "IP-401",
+   "desc": "Map employees to the cost center their salary is booked to.",
+   "rules": [
+    "Unmapped employees are flagged in the readiness check."
+   ],
+   "api": "/payroll/empCC",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-adhoc",
+   "group": "Transactions",
+   "title": "Adhoc Transaction",
+   "id": "IP-402",
+   "desc": "One-off earnings or deductions for selected employees and months.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record.",
+    "All employees must belong to the selected unit.",
+    "Lines can be uploaded from CSV."
+   ],
+   "api": "/payroll/m-adhoc",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-arrears",
+   "group": "Transactions",
+   "title": "Salary Arrears",
+   "id": "IP-403",
+   "desc": "Arrears for a past period paid in a chosen month.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record.",
+    "Arrear is computed at 3% of basic per month per paycode (demo rule).",
+    "Payable month must be after the arrear period."
+   ],
+   "api": "/payroll/m-arrears",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-advReq",
+   "group": "Transactions",
+   "title": "Advance Request",
+   "id": "IP-404",
+   "desc": "Apply for Computer, Vehicle or Festival advance; recovered in instalments.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record.",
+    "Amount cannot exceed the advance master's maximum.",
+    "Recovery starts the month after disbursement."
+   ],
+   "api": "/payroll/m-advReq",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "m-foreclose",
+   "group": "Transactions",
+   "title": "Advance Foreclosure",
+   "id": "IP-405",
+   "desc": "Close a disbursed advance early by paying the outstanding balance.",
+   "rules": [
+    "Initiator creates or edits the request with the reference circular; it goes to the Reviewer.",
+    "Reviewer reviews (forwards to the Approver) or reverts to the Initiator, with remarks and optional supporting documents.",
+    "Approver approves or rejects with remarks. Only approved values are used by payroll.",
+    "Editing an approved record keeps the approved version live until the change is approved; the version number increases.",
+    "Every action is kept in the action history with a snapshot of the record.",
+    "On approval the advance is closed and EMIs stop."
+   ],
+   "api": "/payroll/m-foreclose",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "readiness",
+   "group": "Transactions",
+   "title": "Payroll Readiness",
+   "id": "IP-406",
+   "desc": "Check every employee has what payroll needs and notify those with gaps.",
+   "rules": [
+    "Checks bank account (missing or duplicate), PAN, salary type, cost center and stop payment."
+   ],
+   "api": "/payroll/readiness",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "stopPay",
+   "group": "Transactions",
+   "title": "Stop Payment",
+   "id": "IP-407",
+   "desc": "Stop (hold) salary for selected employees for a period, or release it.",
+   "rules": [
+    "Held salaries are shown as Stopped in processing with zero net pay."
+   ],
+   "api": "/payroll/stopPay",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "absent",
+   "group": "Transactions",
+   "title": "Absenteeism/Leave Statement",
+   "id": "IP-408",
+   "desc": "Enter LWP and leave days per employee for the month.",
+   "rules": [
+    "LWP reduces earnings proportionately: payable days = 30 − LWP."
+   ],
+   "api": "/payroll/absent",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "itd",
+   "group": "Transactions",
+   "title": "Income Tax Declaration Approval",
+   "id": "IP-409",
+   "desc": "Approve or decline employees' tax declarations item by item.",
+   "rules": [
+    "Approved amounts apply to TDS under the Old Regime."
+   ],
+   "api": "/payroll/itd",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "payProc",
+   "group": "Transactions",
+   "title": "Payroll Processing",
+   "id": "IP-410",
+   "desc": "Process earnings, deductions, TDS, PT, adhoc, arrears and advance EMIs.",
+   "rules": [
+    "An authorised month cannot be re-processed.",
+    "Stopped salaries are held."
+   ],
+   "api": "/payroll/payProc",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "reconcile",
+   "group": "Transactions",
+   "title": "Payroll Processing Reconcile",
+   "id": "IP-411",
+   "desc": "Compare net pay between two processed months with reasons.",
+   "rules": [
+    "The reason lists the paycode-wise differences."
+   ],
+   "api": "/payroll/reconcile",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "payAuth",
+   "group": "Transactions",
+   "title": "Payroll Authorization",
+   "id": "IP-412",
+   "desc": "Authorise processed salaries; payslips become available.",
+   "rules": [
+    "Remarks are required.",
+    "The month is authorised once no employee is left in Processed status."
+   ],
+   "api": "/payroll/payAuth",
+   "tables": "payroll_run, employee",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "opAdv",
+   "group": "Other payments",
+   "title": "Advances",
+   "id": "IP-50",
+   "desc": "Disburse approved advances and print bank statement and invoice reports.",
+   "rules": [
+    "Processing marks advances paid; recovery starts in the next payroll."
+   ],
+   "api": "POST /payments/advances",
+   "tables": "advance_request",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "opEnc",
+   "group": "Other payments",
+   "title": "Leave Encashment",
+   "id": "IP-51",
+   "desc": "Process leave encashment requests.",
+   "rules": [
+    "Amount = (Basic + DA) ÷ 30 × days encashed."
+   ],
+   "api": "POST /payments/encashment",
+   "tables": "leave_encashment",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "rpts",
+   "group": "Reports",
+   "title": "Reports Hub",
+   "id": "IP-60",
+   "desc": "Salary, tax, statutory and payroll reports, including government formats.",
+   "rules": [
+    "Every report runs on processed payroll for the selected unit.",
+    "Employees see only their own self-service reports."
+   ],
+   "api": "GET /reports/{id}",
+   "tables": "payroll_run",
+   "lld": "iPayroll System wireframe"
+  },
+  {
+   "key": "slip",
+   "group": "Reports",
+   "title": "Salary Slip",
+   "id": "IP-61",
+   "desc": "Generate the payslip for an employee and month.",
+   "rules": [
+    "Employees see a payslip only after the month is authorised.",
+    "Held salaries have no payslip."
+   ],
+   "api": "GET /payslip",
+   "tables": "payroll_run",
+   "lld": "iPayroll System wireframe"
+  }
+ ]
+}

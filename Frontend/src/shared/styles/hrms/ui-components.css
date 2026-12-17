@@ -1,0 +1,728 @@
+/* =============================================================
+   HRMS UI COMPONENTS
+   File: shared/styles/ui-components.css
+   Import in main.jsx AFTER hrms-theme.css
+
+   Contains styles for:
+   - SearchBar
+   - FilterDropdown
+   - StatCard + StatCardRow
+   - Pagination
+   - EmptyState
+   - ConfirmModal (extends hrms-modal-* from hrms-theme.css)
+   - DataTable additions (extends hrms-table-* from hrms-theme.css)
+   - StatusBadge additions (extends hrms-status-* from hrms-theme.css)
+============================================================= */
+
+/* ─────────────────────────────────────────────
+   DATE INPUT
+   (shared/components/ui/DateInput.jsx)
+───────────────────────────────────────────── */
+
+.hrms-date-input {
+  position: relative;
+  cursor: text;
+}
+
+.hrms-date-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-primary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hrms-date-input-wrapper {
+  display: block;
+  width: 100%;
+}
+
+.hrms-date-input-field.hrms-input {
+  padding-left: 32px !important;
+  cursor: pointer;
+}
+
+.hrms-date-input.has-error .hrms-date-input-field.hrms-input {
+  border-color: var(--hrms-danger, var(--theme-danger));
+}
+
+.hrms-date-input.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.react-datepicker-popper {
+  z-index: 9999;
+}
+
+#hrms-datepicker-portal {
+  position: relative;
+  z-index: 9999;
+}
+
+/* Scrollable year dropdown (showYearDropdown + scrollableYearDropdown):
+   keep it boxed inside the calendar popup instead of letting the browser's
+   native select overlay (dropdownMode="select") take over and overflow past
+   the top of the viewport on long lists. Kept as a fallback in case any
+   picker elsewhere still uses dropdownMode="scroll". */
+.react-datepicker__year-dropdown--scrollable {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.react-datepicker__year-option--selected_year,
+.react-datepicker__year-option:hover,
+.react-datepicker__month-option:hover {
+  background-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+}
+
+/* Add breathing room between the month and year dropdown selectors in
+   the calendar header — by default they sit almost touching each other. */
+.react-datepicker__header__dropdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.react-datepicker__month-dropdown-container,
+.react-datepicker__year-dropdown-container {
+  margin: 0 !important;
+}
+
+/* dropdownMode="scroll": style the month/year "read view" pills in the
+   calendar header so they clearly read as clickable controls (bordered
+   chip + hover state) instead of plain unstyled text next to an arrow. */
+.react-datepicker__month-read-view,
+.react-datepicker__year-read-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-primary-border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.react-datepicker__month-read-view:hover,
+.react-datepicker__year-read-view:hover {
+  border-color: var(--theme-primary);
+  background-color: var(--theme-primary-soft);
+}
+
+/* react-datepicker positions this little down-arrow triangle with
+   position:absolute + a negative right offset, tuned for a plain-text
+   read-view with no border/background. Now that the read-view is a
+   bordered pill, that absolute offset makes the arrow sit half inside /
+   overlapping the pill's edge instead of clearly after the text. Pull it
+   back into normal flow so it just sits after the label with a small gap. */
+.react-datepicker__month-read-view--down-arrow,
+.react-datepicker__year-read-view--down-arrow {
+  position: static;
+  top: auto;
+  right: auto;
+  margin-left: 2px;
+}
+
+/* ─────────────────────────────────────────────
+   DATEPICKER THEME
+   Re-skin react-datepicker (default blue/grey) to match the app's
+   green HRMS theme.
+───────────────────────────────────────────── */
+
+.react-datepicker {
+  border: 1px solid var(--theme-primary-border);
+  border-radius: 10px;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.react-datepicker__header {
+  background-color: var(--theme-primary-soft);
+  border-bottom: 1px solid var(--hrms-green-border);
+}
+
+.react-datepicker__current-month {
+  color: var(--theme-primary-hover);
+}
+
+.react-datepicker__month-read-view--selected-month,
+.react-datepicker__year-read-view--selected-year {
+  color: var(--theme-primary-hover);
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: var(--theme-primary-hover);
+}
+
+.react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  border-color: var(--theme-primary);
+}
+
+.react-datepicker__day:hover,
+.react-datepicker__month-text:hover {
+  background-color: var(--theme-primary-soft);
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: var(--hrms-green) !important;
+  color: var(--theme-text-inverse) !important;
+}
+
+.react-datepicker__day--today {
+  font-weight: 600;
+  color: var(--theme-primary-hover);
+}
+
+.react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow {
+  border-top-color: var(--theme-primary-hover);
+}
+
+/* Custom header used where the month dropdown must be capped below the
+   default 12 options (e.g. Expense date picker — no further than next
+   month), via DateInput's renderCustomHeader passthrough. */
+.hrms-datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.hrms-datepicker-nav {
+  background: none;
+  border: none;
+  color: var(--hrms-green-dark);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.hrms-datepicker-nav:hover:not(:disabled) {
+  background-color: var(--hrms-green-border);
+}
+
+.hrms-datepicker-nav:disabled {
+  color: var(--hrms-placeholder, #94a3b8);
+  cursor: not-allowed;
+}
+
+.hrms-datepicker-select {
+  border: 1px solid var(--hrms-green-border);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--hrms-green-dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 6px;
+}
+
+/* ─────────────────────────────────────────────
+   DATETIME INPUT
+   (shared/components/ui/DateTimeInput.jsx)
+───────────────────────────────────────────── */
+
+.hrms-datetime-input .react-datepicker__time-list-item--selected {
+  background-color: var(--hrms-green) !important;
+}
+
+.hrms-datetime-input .react-datepicker__time-list-item:hover {
+  background-color: color-mix(in srgb, var(--theme-primary) 12%, transparent) !important;
+}
+
+.hrms-datetime-input .react-datepicker__time-list-item--disabled {
+  color: var(--hrms-placeholder, var(--theme-text-muted)) !important;
+  text-decoration: line-through;
+}
+
+/* ─────────────────────────────────────────────
+   SEARCHBAR
+───────────────────────────────────────────── */
+
+.hrms-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-md);
+  background: var(--theme-field-bg);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  min-width: 220px;
+}
+
+.hrms-searchbar:focus-within {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 10%, transparent);
+}
+
+.hrms-searchbar-icon {
+  color: var(--hrms-placeholder);
+  flex-shrink: 0;
+}
+
+.hrms-searchbar-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--hrms-text);
+  font-weight: 500;
+  min-width: 0;
+}
+
+.hrms-searchbar-input::placeholder {
+  color: var(--hrms-placeholder);
+}
+
+.hrms-searchbar-clear {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--hrms-placeholder);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.hrms-searchbar-clear:hover {
+  color: var(--hrms-text);
+}
+
+/* ─────────────────────────────────────────────
+   FILTER DROPDOWN
+───────────────────────────────────────────── */
+
+.hrms-filter-wrap {
+  position: relative;
+}
+
+.hrms-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-md);
+  background: var(--theme-field-bg);
+  color: var(--hrms-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.hrms-filter-btn:hover {
+  border-color: var(--hrms-border-hover);
+  background: var(--hrms-green-soft-2);
+}
+
+.hrms-filter-btn--active {
+  border-color: var(--hrms-green) !important;
+  color: var(--hrms-green-dark) !important;
+  background: var(--hrms-green-soft) !important;
+}
+
+.hrms-filter-btn-icon {
+  display: flex;
+  align-items: center;
+  color: var(--hrms-muted);
+}
+
+.hrms-filter-chevron {
+  color: var(--hrms-muted);
+  transition: transform 0.15s;
+}
+
+.hrms-filter-chevron--up {
+  transform: rotate(180deg);
+}
+
+.hrms-filter-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 180px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  box-shadow: var(--theme-shadow-card);
+  z-index: 500;
+  padding: 5px;
+  animation: hrms-drop-in 0.12s ease;
+}
+
+/* Portaled instance (rendered directly under <body> by FilterDropdown.jsx)
+   — position/top/left/right/min-width come from inline styles computed
+   from the trigger button's real screen position, so only the visual
+   chrome + a z-index high enough to clear any page's table/card content
+   are needed here. */
+.hrms-filter-menu--portal {
+  z-index: 3000;
+}
+
+.hrms-filter-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hrms-filter-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hrms-filter-menu::-webkit-scrollbar-thumb {
+  background: var(--hrms-border);
+  border-radius: 10px;
+}
+
+.hrms-filter-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--hrms-muted);
+}
+
+.hrms-filter-menu--right {
+  left: auto;
+  right: 0;
+}
+
+@keyframes hrms-drop-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hrms-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--hrms-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 7px;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.hrms-filter-item:hover {
+  background: var(--hrms-green-soft);
+}
+
+.hrms-filter-item--active {
+  background: var(--hrms-green-soft);
+  color: var(--theme-primary-hover);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────
+   STAT CARD
+───────────────────────────────────────────── */
+
+.hrms-stat-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.hrms-stat-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.hrms-stat-card {
+  background: var(--theme-surface);
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--hrms-shadow-sm);
+}
+
+.hrms-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hrms-stat-body {
+  min-width: 0;
+}
+
+.hrms-stat-value {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--hrms-text-strong);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.hrms-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hrms-text);
+  margin-bottom: 2px;
+}
+
+.hrms-stat-sub {
+  font-size: 11px;
+  color: var(--hrms-muted);
+}
+
+@media (max-width: 900px) {
+  .hrms-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hrms-stat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   PAGINATION
+───────────────────────────────────────────── */
+
+.hrms-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hrms-pagination-info {
+  font-size: 12.5px;
+  color: var(--hrms-muted);
+  font-weight: 500;
+}
+
+.hrms-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hrms-page-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hrms-page-ellipsis {
+  font-size: 13px;
+  color: var(--hrms-muted);
+  padding: 0 2px;
+}
+
+.hrms-page-btn {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--theme-surface);
+  color: var(--hrms-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 6px;
+  transition: all 0.15s;
+}
+
+.hrms-page-btn:hover:not(:disabled):not(.hrms-page-btn--active) {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary-hover);
+  background: var(--hrms-green-soft);
+}
+
+.hrms-page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hrms-page-btn--active {
+  background: linear-gradient(180deg, var(--theme-primary), var(--theme-primary-hover));
+  border-color: var(--theme-primary-hover);
+  color: var(--theme-button-primary-text);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--theme-primary) 20%, transparent);
+}
+
+.hrms-page-btn--active:hover {
+  background: linear-gradient(180deg, var(--theme-primary-hover), var(--theme-primary-strong)) !important;
+  color: var(--theme-button-primary-text) !important;
+}
+
+.hrms-page-size {
+  height: 32px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-sm);
+  background: var(--theme-surface);
+  color: var(--hrms-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 8px;
+  outline: none;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   EMPTY STATE
+───────────────────────────────────────────── */
+
+.hrms-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--hrms-muted);
+}
+
+.hrms-empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.hrms-empty-title {
+  margin: 0 0 8px;
+  color: var(--hrms-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hrms-empty-message {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--hrms-muted);
+  line-height: 1.5;
+}
+
+.hrms-empty-action {
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   CONFIRM MODAL (extends hrms-modal-* from hrms-theme.css)
+───────────────────────────────────────────── */
+
+.hrms-modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--hrms-text);
+}
+
+.hrms-modal-message {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--hrms-muted);
+  line-height: 1.55;
+}
+
+.hrms-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.hrms-modal-actions .hrms-btn {
+  min-width: 110px;
+}
+
+.hrms-modal-actions .hrms-btn-primary,
+.hrms-modal-actions .hrms-btn-danger {
+  color: var(--theme-text-inverse) !important;
+}
+
+/* ─────────────────────────────────────────────
+   DATA TABLE ADDITIONS
+───────────────────────────────────────────── */
+
+.hrms-th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hrms-sort-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hrms-muted);
+  opacity: 0.7;
+}
+
+.hrms-td-bold {
+  font-weight: 500 !important;
+  color: var(--hrms-text-strong) !important;
+}
+
+/* Skeleton loading */
+.hrms-skeleton {
+  height: 14px;
+  background: linear-gradient(90deg, var(--theme-surface-soft) 25%, var(--theme-border-mid) 50%, var(--theme-surface-soft) 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: hrms-shimmer 1.5s infinite;
+}
+
+@keyframes hrms-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─────────────────────────────────────────────
+   STATUS BADGE ADDITIONS
+───────────────────────────────────────────── */
+
+.hrms-status-sm {
+  font-size: 10px !important;
+  padding: 3px 8px !important;
+  min-height: 20px !important;
+}
+
+.hrms-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Leading icon (clock for In Process/Pending, tick for Approved states,
+   cross for Rejected states) — colored via currentColor so it always
+   matches that status pill's own text color automatically. */
+.hrms-status-icon {
+  flex-shrink: 0;
+  margin-right: 4px;
+}

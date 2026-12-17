@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap");
+
+/* =========================================================
+   CENTRAL THEME TOKENS
+   Change theme values in themes.css only.
+   Components should consume semantic tokens, not raw colors.
+   ========================================================= */
+:root {
+  /* Typography */
+  --theme-font-family: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --theme-font-weight-regular: 400;
+  --theme-font-weight-medium: 500;
+  --theme-font-weight-semibold: 600;
+  --theme-font-xs: .75rem;
+  --theme-font-sm: .875rem;
+  --theme-font-md: 1rem;
+  --theme-font-lg: 1.125rem;
+  --theme-font-xl: 1.25rem;
+  --theme-font-2xl: 1.5rem;
+  --theme-font-3xl: 1.875rem;
+  --theme-font-4xl: 2.5rem;
+
+  /* Semantic visual helpers */
+  --theme-primary-light: #3F6F99;
+  --theme-primary-strong: #223B53;
+  --theme-primary-border-soft: #B8CBDE;
+  --theme-primary-soft-strong: #E4EAF1;
+
+  /* Spacing */
+  --theme-space-0: 0;
+  --theme-space-1: .25rem;
+  --theme-space-2: .5rem;
+  --theme-space-3: .75rem;
+  --theme-space-4: 1rem;
+  --theme-space-5: 1.125rem;
+  --theme-space-6: 1.25rem;
+  --theme-space-7: 1.5rem;
+  --theme-space-8: 2rem;
+  --theme-space-9: 2.5rem;
+  --theme-space-10: 3rem;
+
+  /* Shape / motion */
+  --theme-radius-sm: 8px;
+  --theme-radius-md: 10px;
+  --theme-radius-lg: 14px;
+  --theme-radius-xl: 18px;
+  --theme-radius-pill: 9999px;
+  --theme-transition-fast: 150ms ease;
+  --theme-transition-normal: 250ms ease;
+  --theme-transition-slow: 350ms ease;
+
+  /* Layout */
+  --theme-sidebar-width: 280px;
+  --theme-header-height: 56px;
+  --theme-container-max: 1600px;
+}

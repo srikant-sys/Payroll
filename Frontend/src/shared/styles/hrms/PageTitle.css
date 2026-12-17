@@ -1,0 +1,255 @@
+/* =========================================================
+   PageTitle — navy page band (TA_v1_22.html .page-head)
+   Uses --hx-* tokens from shared/theme/shell.css (fallbacks inline).
+   ========================================================= */
+
+.hx-band {
+  --band-bg: var(--hx-b-800, #223b53);
+  --band-sub: var(--hx-b-100, #dae4ef);
+  --glass-fill: rgba(255, 255, 255, 0.12);
+  --glass-bd: rgba(255, 255, 255, 0.3);
+  --glass-fill-hover: rgba(255, 255, 255, 0.2);
+  --glass-bd-hover: rgba(255, 255, 255, 0.5);
+
+  /* position:relative WITHOUT z-index — the band must not create its own
+     stacking context, otherwise any menu opened from it (Export etc.) is
+     trapped under the overlapping KPI row (z-index 2). */
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 20px 24px;
+  background: var(--band-bg);
+  color: #ffffff;
+  border-radius: 20px;
+  font-family: var(--theme-font-family, "Host Grotesk", system-ui, sans-serif);
+}
+
+/* Inside a normal .hrms-page the band bleeds to the edges and sits flush
+   under the topbar — only the bottom corners stay rounded (as in the HTML). */
+.hrms-page > .hx-band:first-child {
+  margin: -14px -18px 20px;
+  border-radius: 0 0 28px 28px;
+}
+
+/* KPI tiles / summary card overlap the band's lower edge */
+.hx-band.has-overlap {
+  padding-bottom: 34px;
+  margin-bottom: 0;
+}
+.hx-band.has-overlap + * {
+  position: relative;
+  z-index: 2;
+  margin-top: -34px;
+}
+
+/* ---- Left: icon tile + title ---- */
+.hx-band-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hx-band-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-bd);
+  color: #ffffff;
+}
+.hx-band-text {
+  min-width: 0;
+}
+.hx-band-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.hx-band-sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--band-sub);
+}
+
+/* ---- Optional: icon back button + inline badges ---- */
+.hx-band-backicon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-bd);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+.hx-band-backicon:hover {
+  background: var(--glass-fill-hover);
+  border-color: var(--glass-bd-hover);
+}
+.hx-band-titlerow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.hx-band-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- Right: actions ---- */
+.hx-band-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Buttons on the band — scoped so pages keep their own button styles elsewhere */
+.hx-band .hrms-btn-primary,
+.hx-band .hrms-btn-secondary,
+.hx-band .hrms-btn-danger {
+  height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none !important;
+  transform: none !important;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Primary → white surface, navy text */
+.hx-band .hrms-btn-primary {
+  background: var(--hx-surface, #faf9f6) !important;
+  border: 1px solid var(--hx-surface, #faf9f6) !important;
+  color: var(--hx-b-800, #223b53) !important;
+}
+.hx-band .hrms-btn-primary svg {
+  color: var(--hx-b-600, #2a4967);
+}
+.hx-band .hrms-btn-primary:hover:not(:disabled) {
+  background: var(--hx-b-050, #eef2f7) !important;
+  border-color: var(--hx-b-050, #eef2f7) !important;
+}
+
+/* Secondary → glass */
+.hx-band .hrms-btn-secondary {
+  background: var(--glass-fill) !important;
+  border: 1px solid var(--glass-bd) !important;
+  color: #ffffff !important;
+}
+.hx-band .hrms-btn-secondary svg {
+  color: var(--band-sub);
+}
+.hx-band .hrms-btn-secondary:hover:not(:disabled) {
+  background: var(--glass-fill-hover) !important;
+  border-color: var(--glass-bd-hover) !important;
+}
+.hx-band .hrms-btn-secondary:hover:not(:disabled) svg {
+  color: #ffffff;
+}
+
+/* Danger → white with red text */
+.hx-band .hrms-btn-danger {
+  background: var(--hx-surface, #faf9f6) !important;
+  border: 1px solid #faa8a8 !important;
+  color: var(--hx-da, #c62727) !important;
+}
+.hx-band .hrms-btn-danger:hover:not(:disabled) {
+  background: var(--hx-da-bg, #fef1f1) !important;
+}
+
+/* Disabled on navy */
+.hx-band button:disabled {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  cursor: not-allowed;
+}
+
+/* Native selects / inputs on the band: white surface, dark text.
+   Without this they inherit the band's white text → white-on-white, the
+   selected value and unhighlighted options become invisible. */
+.hx-band select,
+.hx-band input:not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--hx-surface, #faf9f6);
+  color: var(--hx-tx, #1e2228);
+}
+.hx-band select option {
+  background-color: #ffffff;
+  color: var(--hx-tx, #1e2228);
+}
+
+.hx-band :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Popovers opened from band buttons (e.g. Export menu):
+   sit above the overlapping KPI row and keep dark text */
+.hx-band-actions > * {
+  position: relative;
+}
+.hx-band .dropdown-menu,
+.hx-band [role="menu"] {
+  z-index: 50 !important;
+  color: var(--hx-tx, #1e2228);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .hrms-page > .hx-band:first-child {
+    margin: -12px -10px 16px;
+    border-radius: 0 0 20px 20px;
+  }
+  .hx-band {
+    padding: 16px;
+  }
+  .hx-band-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-band * {
+    transition: none !important;
+  }
+}
+
+/* APAR: the band's icon Back (left of the title) replaces the employee
+   pages' old "Back to Dashboard" text buttons inside the band. */
+.hx-band .emp-btn-back {
+  display: none;
+}

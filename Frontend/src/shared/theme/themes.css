@@ -1,0 +1,388 @@
+/* =========================================================
+   THEME PALETTES
+   Add a new [data-theme="..."] block to create another theme.
+   Do not edit component CSS for a colour-only theme change.
+   ========================================================= */
+
+:root,
+[data-theme="blue"] {
+  /* Brand */
+  --theme-primary: #31587D;
+  --theme-primary-hover: #294967;
+  --theme-primary-strong: #223B53;
+  --theme-primary-deep: #192D40;
+  --theme-primary-soft: #EEF2F7;
+  --theme-primary-border: #B8CBDE;
+  --theme-primary-light: #3F6F99;
+  --theme-primary-border-soft: #B8CBDE;
+  --theme-primary-soft-strong: #E4EAF1;
+
+  /* Surfaces */
+  --theme-page-bg: #EAEDF1;
+  --theme-surface: #FFFFFF;
+  --theme-surface-soft: #F1F3F6;
+  --theme-surface-muted: #E4E8ED;
+  --theme-field-bg: #F8FAFC;
+
+  /* Text */
+  --theme-text-primary: #1E2228;
+  --theme-text-secondary: #485260;
+  --theme-text-muted: #4F5A6B;
+  --theme-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --theme-border: #D6DAE1;
+  --theme-border-mid: #C2C8D1;
+  --theme-border-strong: #B8CBDE;
+
+  /* Status */
+  --theme-success: #22AD5C;
+  --theme-success-soft: #EAF8F0;
+  --theme-warning: #F59E0B;
+  --theme-warning-soft: #FFF7E6;
+  --theme-danger: #F23030;
+  --theme-danger-soft: #FFF0F0;
+  --theme-info: #0B77A6;
+  --theme-info-soft: #EAF6FA;
+
+  /* Shell */
+  --theme-topbar-bg: linear-gradient(90deg, #223B53 0%, #31587D 55%, #294967 100%);
+  --theme-topbar-mobile-bg: #223B53;
+  --theme-sidebar-bg: #192D40;
+  --theme-sidebar-section-bg: #223B53;
+  --theme-sidebar-hover: rgba(255,255,255,.08);
+  --theme-sidebar-active: #31587D;
+  --theme-main-bg: #EAEDF1;
+  --theme-avatar-bg: #31587D;
+
+  /* Elevation */
+  --theme-shadow-sm: 0 1px 2px rgba(25,45,64,.06);
+  --theme-shadow-card: 0 10px 26px rgba(25,45,64,.08);
+  --theme-shadow-hover: 0 13px 30px rgba(25,45,64,.12);
+
+  /* Semantic component tokens */
+  --theme-button-primary-bg: var(--theme-primary);
+  --theme-button-primary-hover: var(--theme-primary-hover);
+  --theme-button-primary-text: var(--theme-text-inverse);
+  --theme-input-bg: var(--theme-surface);
+  --theme-input-border: var(--theme-border);
+  --theme-input-focus: var(--theme-primary);
+  --theme-link: var(--theme-primary);
+
+  /* Phase 3: shared component semantics */
+  --theme-component-hover: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-surface));
+  --theme-component-selected: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+  --theme-component-disabled-opacity: 0.45;
+  --theme-table-header-bg: linear-gradient(180deg, var(--theme-field-bg) 0%, var(--theme-surface-soft) 100%);
+  --theme-table-header-text: var(--theme-primary-hover);
+  --theme-table-row-bg: var(--theme-surface);
+  --theme-table-row-hover: var(--theme-field-bg);
+  --theme-table-divider: var(--theme-surface-muted);
+  --theme-table-text: var(--theme-text-secondary);
+  --theme-table-strong-text: var(--theme-text-primary);
+  --theme-modal-overlay: rgba(15, 23, 42, 0.36);
+  --theme-modal-bg: var(--theme-surface);
+  --theme-modal-border: var(--theme-primary-border);
+  --theme-modal-shadow: 0 28px 80px rgba(25, 45, 64, 0.24);
+  --theme-datepicker-header-bg: var(--theme-primary-soft);
+  --theme-datepicker-selected-bg: var(--theme-primary);
+  --theme-datepicker-selected-text: var(--theme-text-inverse);
+  --theme-datepicker-hover-bg: var(--theme-primary-soft);
+  --theme-datepicker-current-text: var(--theme-primary-hover);
+}
+
+/* Example alternate palette. Add/adjust values here when a real second theme is needed. */
+[data-theme="green"] {
+  --theme-primary: #0F8F6F;
+  --theme-primary-hover: #0B6E57;
+  --theme-primary-strong: #075B4A;
+  --theme-primary-deep: #064538;
+  --theme-primary-soft: #EAF8F3;
+  --theme-primary-border: #CDEEE2;
+  --theme-primary-light: #14B88B;
+  --theme-primary-border-soft: #9BDCC8;
+  --theme-primary-soft-strong: #DFF6ED;
+  --theme-page-bg: #F5F7FB;
+  --theme-surface: #FFFFFF;
+  --theme-surface-soft: #F1F7F5;
+  --theme-surface-muted: #EAF3F0;
+  --theme-field-bg: #F8FCFA;
+  --theme-text-primary: #0F172A;
+  --theme-text-secondary: #42566D;
+  --theme-text-muted: #64748B;
+  --theme-text-inverse: #FFFFFF;
+  --theme-border: #DCE8ED;
+  --theme-border-mid: #D1E1DD;
+  --theme-border-strong: #AFD8CC;
+  --theme-success: #047857;
+  --theme-success-soft: #ECFDF5;
+  --theme-warning: #B45309;
+  --theme-warning-soft: #FFFBEB;
+  --theme-danger: #DC2626;
+  --theme-danger-soft: #FEF2F2;
+  --theme-info: #1D4ED8;
+  --theme-info-soft: #EFF6FF;
+  --theme-topbar-bg: linear-gradient(90deg, #0B6E57 0%, #0F8F6F 55%, #0B6E57 100%);
+  --theme-topbar-mobile-bg: #0B6E57;
+  --theme-sidebar-bg: #0E2A3D;
+  --theme-sidebar-section-bg: #1D3B50;
+  --theme-sidebar-hover: rgba(255,255,255,.08);
+  --theme-sidebar-active: #0F8F6F;
+  --theme-main-bg: #F5F7FB;
+  --theme-avatar-bg: #0F8F6F;
+  --theme-shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --theme-shadow-card: 0 10px 26px rgba(15,23,42,.065);
+  --theme-shadow-hover: 0 13px 30px rgba(15,23,42,.085);
+  --theme-button-primary-bg: var(--theme-primary);
+  --theme-button-primary-hover: var(--theme-primary-hover);
+  --theme-button-primary-text: var(--theme-text-inverse);
+  --theme-input-bg: var(--theme-surface);
+  --theme-input-border: var(--theme-border);
+  --theme-input-focus: var(--theme-primary);
+  --theme-link: var(--theme-primary);
+}
+
+/* =========================================================
+   Compatibility aliases
+   Existing module CSS can continue using the old variables while
+   the source of truth moves to the theme layer.
+   ========================================================= */
+:root,
+[data-theme] {
+  --primary: var(--theme-primary);
+  --primary-dark: var(--theme-primary-hover);
+  --primary-soft: var(--theme-primary-soft);
+  --primary-light: var(--theme-primary-light);
+  --primary-soft-2: var(--theme-surface-soft);
+  --primary-border: var(--theme-primary-border);
+  --accent: var(--theme-primary);
+  --accent-soft: var(--theme-primary-soft);
+  --success: var(--theme-success);
+  --success-soft: var(--theme-success-soft);
+  --warning: var(--theme-warning);
+  --warning-soft: var(--theme-warning-soft);
+  --danger: var(--theme-danger);
+  --danger-soft: var(--theme-danger-soft);
+  --info: var(--theme-info);
+  --info-soft: var(--theme-info-soft);
+  --text-primary: var(--theme-text-primary);
+  --text-secondary: var(--theme-text-secondary);
+  --text-muted: var(--theme-text-muted);
+  --text-label: var(--theme-text-secondary);
+  --text-value: var(--theme-text-primary);
+  --border: var(--theme-border);
+  --border-mid: var(--theme-border-mid);
+  --border-strong: var(--theme-border-strong);
+  --surface: var(--theme-surface);
+  --surface-soft: var(--theme-surface-soft);
+  --surface-tint: var(--theme-surface-muted);
+  --background: var(--theme-page-bg);
+  --font-family: var(--theme-font-family);
+  --shadow-sm: var(--theme-shadow-sm);
+  --shadow-card: var(--theme-shadow-card);
+  --shadow-card-hover: var(--theme-shadow-hover);
+  --shadow-hover: var(--theme-shadow-hover);
+  --radius-sm: var(--theme-radius-sm);
+  --radius-md: var(--theme-radius-md);
+  --radius-lg: var(--theme-radius-lg);
+  --radius-xl: var(--theme-radius-xl);
+  --radius-pill: var(--theme-radius-pill);
+  --sidebar-width: var(--theme-sidebar-width);
+  --header-height: var(--theme-header-height);
+  --container-max: var(--theme-container-max);
+  --transition-fast: var(--theme-transition-fast);
+  --transition-normal: var(--theme-transition-normal);
+  --transition-slow: var(--theme-transition-slow);
+
+  /* Phase 3 compatibility aliases */
+  --table-header-bg: var(--theme-table-header-bg);
+  --table-header-text: var(--theme-table-header-text);
+  --table-row-bg: var(--theme-table-row-bg);
+  --table-row-hover: var(--theme-table-row-hover);
+  --table-divider: var(--theme-table-divider);
+  --table-text: var(--theme-table-text);
+  --table-strong-text: var(--theme-table-strong-text);
+  --modal-overlay: var(--theme-modal-overlay);
+  --modal-bg: var(--theme-modal-bg);
+  --modal-border: var(--theme-modal-border);
+  --modal-shadow: var(--theme-modal-shadow);
+
+  /* Existing HRMS namespace */
+  --hrms-green: var(--theme-primary);
+  --hrms-green-dark: var(--theme-primary-hover);
+  --hrms-green-soft: var(--theme-primary-soft);
+  --hrms-green-soft-2: var(--theme-surface-soft);
+  --hrms-green-border: var(--theme-primary-border);
+  --hrms-page-bg: var(--theme-page-bg);
+  --hrms-card-bg: var(--theme-surface);
+  --hrms-field-bg: var(--theme-field-bg);
+  --hrms-field-bg-2: var(--theme-surface-muted);
+  --hrms-text: var(--theme-text-primary);
+  --hrms-text-strong: var(--theme-text-primary);
+  --hrms-value: var(--theme-text-primary);
+  --hrms-label: var(--theme-text-secondary);
+  --hrms-muted: var(--theme-text-muted);
+  --hrms-placeholder: var(--theme-text-muted);
+  --hrms-border: var(--theme-border);
+  --hrms-border-mid: var(--theme-border-mid);
+  --hrms-border-hover: var(--theme-border-strong);
+  --hrms-shadow-sm: var(--theme-shadow-sm);
+  --hrms-shadow-card: var(--theme-shadow-card);
+  --hrms-shadow-hover: var(--theme-shadow-hover);
+  --hrms-radius-sm: var(--theme-radius-sm);
+  --hrms-radius-md: var(--theme-radius-md);
+  --hrms-radius-lg: var(--theme-radius-lg);
+  --hrms-radius-xl: var(--theme-radius-xl);
+  --hrms-approved-bg: var(--theme-success-soft);
+  --hrms-approved-text: var(--theme-success);
+  --hrms-approved-border: color-mix(in srgb, var(--theme-success) 45%, white);
+  --hrms-manager-bg: var(--theme-info-soft);
+  --hrms-manager-text: var(--theme-info);
+  --hrms-manager-border: color-mix(in srgb, var(--theme-info) 40%, white);
+  --hrms-process-bg: var(--theme-warning-soft);
+  --hrms-process-text: var(--theme-warning);
+  --hrms-process-border: color-mix(in srgb, var(--theme-warning) 45%, white);
+  --hrms-rejected-bg: var(--theme-danger-soft);
+  --hrms-rejected-text: var(--theme-danger);
+  --hrms-rejected-border: color-mix(in srgb, var(--theme-danger) 40%, white);
+  --hrms-danger: var(--theme-danger);
+  --hrms-danger-dark: color-mix(in srgb, var(--theme-danger) 75%, black);
+}
+
+/* Shell overrides: no navigation/business logic is changed. */
+.theme-topbar {
+  background: var(--theme-topbar-bg) !important;
+  color: var(--theme-text-inverse) !important;
+}
+.theme-topbar-mobile-nav {
+  /* Desktop: the nav must inherit the topbar background.
+     The mobile background is applied only below the 900px breakpoint. */
+  background: transparent !important;
+}
+
+@media (max-width: 899px) {
+  .theme-topbar-mobile-nav {
+    background: var(--theme-topbar-mobile-bg) !important;
+  }
+}
+.theme-topbar-avatar {
+  background: var(--theme-avatar-bg) !important;
+}
+.theme-app-sidebar,
+.theme-sidebar {
+  background: var(--theme-sidebar-bg) !important;
+}
+.theme-sidebar .hrms-group-header,
+.theme-sidebar .bg-\[\#1d3b50\] {
+  background: var(--theme-sidebar-section-bg) !important;
+}
+.theme-sidebar .bg-emerald-700\/55 {
+  background: color-mix(in srgb, var(--theme-sidebar-active) 70%, transparent) !important;
+}
+.theme-sidebar .bg-\[\#0f8f6f\] {
+  background: var(--theme-sidebar-active) !important;
+}
+.theme-sidebar .text-emerald-700,
+.theme-sidebar .group-hover\:text-emerald-700:hover {
+  color: var(--theme-primary) !important;
+}
+.theme-main-content {
+  background: var(--theme-main-bg) !important;
+}
+
+/* Common global controls */
+.hrms-btn-primary,
+.btn-primary {
+  background: var(--theme-button-primary-bg);
+  color: var(--theme-button-primary-text);
+}
+.hrms-btn-primary:hover,
+.btn-primary:hover {
+  background: var(--theme-button-primary-hover);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--theme-input-focus) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-input-focus) 14%, transparent) !important;
+}
+
+
+/* =========================================================
+   Topbar semantic states
+   Centralized theme only; navigation/role logic is unchanged.
+   ========================================================= */
+
+.theme-topbar .theme-my-zone,
+.theme-topbar .theme-my-zone:hover,
+.theme-topbar .theme-my-zone:focus,
+.theme-topbar .theme-my-zone:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.theme-module-switcher {
+  color: var(--theme-text-inverse) !important;
+  background: color-mix(in srgb, var(--theme-surface) 15%, transparent) !important;
+  border-color: color-mix(in srgb, var(--theme-surface) 20%, transparent) !important;
+}
+
+.theme-module-switcher:hover,
+.theme-module-switcher:focus-visible {
+  background: color-mix(in srgb, var(--theme-surface) 22%, transparent) !important;
+}
+
+.theme-module-dropdown {
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.theme-module-option {
+  color: var(--theme-text-primary) !important;
+}
+
+.theme-module-option-active {
+  background: var(--theme-primary-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--theme-primary-border) !important;
+}
+
+.theme-module-option-inactive:hover {
+  background: var(--theme-component-hover) !important;
+}
+
+.theme-module-option-icon-active {
+  background: var(--theme-primary) !important;
+  color: var(--theme-text-inverse) !important;
+}
+
+.theme-module-option-icon-inactive {
+  background: var(--theme-field-bg) !important;
+  color: var(--theme-text-muted) !important;
+}
+
+.theme-module-option-title-active,
+.theme-module-option-check {
+  color: var(--theme-primary) !important;
+}
+
+.theme-module-option-title-inactive {
+  color: var(--theme-text-primary) !important;
+}
+
+.theme-module-option-description {
+  color: var(--theme-text-muted) !important;
+}
+
+.theme-topbar .theme-module-option,
+.theme-topbar .theme-module-option * {
+  font-family: var(--theme-font-family) !important;
+}
+
+.theme-topbar .theme-module-option-title-active,
+.theme-topbar .theme-module-option-title-inactive,
+.theme-topbar .theme-module-option-check {
+  font-weight: var(--theme-font-weight-semibold) !important;
+}

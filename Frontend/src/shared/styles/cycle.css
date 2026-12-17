@@ -1,0 +1,63 @@
+/* Payroll cycle screen (modules/MonthlyPayroll/pages/PayrollCycle.jsx): progress bar, phase bar, step list,
+   step card, check log and step KPIs. Colours come from the HRMS theme tokens. */
+
+.cy-prog { min-width: 90px; height: 8px; background: var(--theme-border); border-radius: var(--theme-radius-pill); overflow: hidden; }
+.cy-prog i { display: block; height: 100%; background: var(--theme-primary); }
+
+.cy-head-r { display: inline-flex; align-items: center; gap: 10px; }
+
+/* phase bar */
+.cy-phbar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.cy-phbar div { position: relative; height: 30px; background: var(--theme-surface-muted); border: 1px solid var(--theme-border); border-radius: var(--theme-radius-sm); overflow: hidden; }
+.cy-phbar i { position: absolute; inset: 0 auto 0 0; background: var(--theme-success); opacity: .85; }
+.cy-phbar div.c { outline: 2px solid var(--theme-primary); outline-offset: -1px; }
+.cy-phbar div.c i { background: var(--theme-primary); }
+.cy-phbar span { position: relative; display: block; padding: 0 4px; line-height: 28px; text-align: center; font-size: 11px; font-weight: 600; color: var(--theme-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cy-phbar div.d span { color: var(--theme-text-inverse); }
+@media (max-width: 900px) { .cy-phbar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* layout: step list + current step */
+.cy-wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 16px; }
+@media (max-width: 900px) { .cy-wrap { grid-template-columns: 1fr; } }
+.cy-side { padding: 12px !important; }
+.cy-step { padding: 20px !important; min-width: 0; }
+
+/* step list */
+.cy-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.cy-steps li.phh { padding: 10px 10px 2px; font-size: 11px; font-weight: 700; color: var(--theme-text-muted); letter-spacing: .2px; }
+.cy-steps li button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 10px; background: none; border: 1px solid transparent; border-radius: var(--theme-radius-md); font: inherit; font-size: 13px; color: var(--theme-text-primary); text-align: left; cursor: pointer; }
+.cy-steps li button:hover:not(:disabled) { background: var(--theme-component-hover); }
+.cy-steps li button:disabled { cursor: default; opacity: .75; }
+.cy-steps li.cur button { background: var(--theme-primary-soft); border-color: var(--theme-primary-border); font-weight: 600; }
+.cy-steps li b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 12px; background: var(--theme-border); color: var(--theme-text-primary); }
+.cy-steps li.Done b { background: var(--theme-success); color: #fff; }
+.cy-steps li.Warning b { background: var(--theme-warning); color: #fff; }
+.cy-steps li.Run b { background: var(--theme-info); color: #fff; }
+.cy-steps li.cur b { background: var(--theme-primary); color: var(--theme-button-primary-text, #fff); }
+.cy-steps li small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: var(--theme-text-muted); }
+
+/* current step */
+.cy-step-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cy-step-h h2 { margin: 6px 0 0; font-size: var(--theme-font-xl, 20px); color: var(--theme-text-primary); }
+.cy-h4 { margin: 16px 0 6px; font-size: 14px; color: var(--theme-text-primary); }
+.cy-does { background: var(--theme-surface-soft); border: 1px solid var(--theme-border); border-radius: var(--theme-radius-lg); padding: 14px 18px; margin: 10px 0; }
+.cy-does ul { margin: 6px 0 0; padding-left: 20px; }
+.cy-does li { margin: 3px 0; }
+.cy-hint { margin-top: 14px; padding: 10px 14px; background: var(--theme-surface-soft); border-left: 3px solid var(--theme-primary); border-radius: var(--theme-radius-sm); font-size: 13px; color: var(--theme-text-secondary); }
+.cy-rem { margin-top: 14px; }
+.cy-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--theme-border); }
+
+/* check log */
+.cy-log { margin-top: 10px; border: 1px solid var(--theme-border); border-radius: var(--theme-radius-lg); overflow: hidden; }
+.cy-log .lh { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: var(--theme-surface-soft); border-bottom: 1px solid var(--theme-border); }
+.cy-log .ln { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-top: 1px solid var(--theme-table-divider, var(--theme-border)); }
+.cy-log .lh + .ln { border-top: 0; }
+.cy-log .ln b { display: block; font-weight: 600; color: var(--theme-text-primary); }
+.cy-log .ln small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--theme-text-muted); }
+.cy-ck { flex: none; display: grid !important; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff !important; font-size: 13px; }
+.cy-ck.p { background: var(--theme-success); }
+.cy-ck.w { background: var(--theme-warning); }
+.cy-ck.x { background: var(--theme-danger); }
+
+/* step KPIs */
+.cy-kpis { margin-top: 14px; }

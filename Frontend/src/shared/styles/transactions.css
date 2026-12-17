@@ -1,0 +1,28 @@
+/* Transaction screens: employee profile dialog, absenteeism inputs, reconcile differences, bank / invoice reports. */
+
+/* employee profile dialog: two key-value columns */
+.wf-kv2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+.wf-kv { margin: 0; display: grid; gap: 8px; }
+.wf-kv > div { display: grid; grid-template-columns: 150px 1fr; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--theme-border, #e5e7eb); }
+.wf-kv dt { color: var(--theme-text-secondary, #6b7280); font-size: 12.5px; }
+.wf-kv dd { margin: 0; color: var(--theme-text-primary, #111827); font-weight: 600; font-size: 13px; word-break: break-word; }
+@media (max-width: 720px) { .wf-kv2 { grid-template-columns: 1fr; } }
+
+/* numeric day inputs inside table cells */
+input.wf-num { width: 64px; min-height: 30px; padding: 2px 6px; text-align: right; border: 1px solid var(--theme-border, #d1d5db); border-radius: 6px; background: var(--theme-surface, #fff); color: var(--theme-text-primary, #111827); }
+input.wf-num:focus { outline: 2px solid var(--theme-primary, #2563eb); outline-offset: 0; }
+
+.wf-bad { color: var(--theme-danger, #dc2626); }
+.wf-good { color: var(--theme-success, #16a34a); }
+
+/* bank statement / invoice report */
+.wf-doc h3 { margin: 0 0 4px; font-size: 17px; color: var(--theme-text-primary, #111827); }
+.wf-doc .wf-note { margin: 0 0 12px; }
+.wf-doc-table-wrap { overflow-x: auto; }
+.wf-doc .wf-doc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.wf-doc .wf-doc-table th, .wf-doc .wf-doc-table td { border: 1px solid var(--theme-border, #d1d5db); padding: 6px 8px; text-align: left; }
+.wf-doc .wf-doc-table th { background: var(--theme-table-header-bg, #f3f4f6); font-weight: 600; }
+.wf-doc .wf-doc-table .n { text-align: right; white-space: nowrap; }
+.wf-doc .wf-doc-table td.empty { text-align: center; color: var(--theme-text-secondary, #6b7280); }
+.wf-doc .wf-doc-table tfoot td { background: var(--theme-surface-muted, #f9fafb); }
+@media print { .wf-doc .wf-doc-table th { background: #eee !important; } }

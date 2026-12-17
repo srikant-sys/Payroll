@@ -1,0 +1,99 @@
+/* =========================================================
+   PAYROLL ↔ HRMS THEME BRIDGE
+   The payroll screens read their colours from short variables
+   (--pin, --ink, --hero, --side, ...). This file points every one
+   of them at the HRMS-Frontend central theme tokens (tokens.css +
+   themes.css), so the app follows the HRMS palette and switches
+   with it (blue / green via data-theme on <html>).
+
+   Load order: tokens.css → themes.css → payroll.css → this file.
+   Change colours in themes.css, not here.
+   ========================================================= */
+
+:root,
+[data-theme] {
+  /* Typography */
+  --font: var(--theme-font-family);
+
+  /* Surfaces */
+  --paper: var(--theme-page-bg);
+  --canvas: var(--theme-surface);
+  --card: var(--theme-surface);
+  --fill: var(--theme-surface-muted);
+  --fill2: var(--theme-surface-soft);
+  --nav: var(--theme-surface-soft);
+
+  /* Text */
+  --ink: var(--theme-text-primary);
+  --ink2: var(--theme-text-secondary);
+
+  /* Borders */
+  --line: var(--theme-border-mid);
+  --hair: var(--theme-border);
+
+  /* Brand */
+  --pin: var(--theme-primary);
+  --pinbg: var(--theme-primary-soft);
+  --focus: var(--theme-primary);
+  --on-pin: var(--theme-text-inverse);
+
+  /* Status */
+  --ok: var(--theme-success);
+  --warn: var(--theme-warning);
+  --bad: var(--theme-danger);
+  --notebg: var(--theme-warning-soft);
+  --noteline: color-mix(in srgb, var(--theme-warning) 35%, var(--theme-surface));
+
+  /* Page header band (Dashboard + every screen) */
+  --hero: var(--theme-primary-strong);
+  --hero-ink: var(--theme-text-inverse);
+  --hero-sub: color-mix(in srgb, var(--theme-text-inverse) 78%, var(--theme-primary));
+
+  /* Card / icon tones (stat cards, section icons, chips) */
+  --t-blue: var(--theme-primary-soft);
+  --t-blue-i: var(--theme-primary);
+  --t-green: var(--theme-success-soft);
+  --t-green-i: var(--theme-success);
+  --t-amber: var(--theme-warning-soft);
+  --t-amber-i: var(--theme-warning);
+  --t-red: var(--theme-danger-soft);
+  --t-red-i: var(--theme-danger);
+  --t-purple: var(--theme-info-soft);
+  --t-purple-i: var(--theme-info);
+  --t-teal: var(--theme-primary-soft-strong);
+  --t-teal-i: var(--theme-primary-light);
+
+  /* Elevation / shape */
+  --shadow: var(--theme-shadow-card);
+  --radius: var(--theme-radius-lg);
+
+  /* Side menu */
+  --side: var(--theme-sidebar-bg);
+  --side-ink: rgba(255, 255, 255, 0.92);
+  --side-sub: rgba(255, 255, 255, 0.68);
+  --side-line: rgba(255, 255, 255, 0.12);
+  --side-hover: var(--theme-sidebar-hover);
+  --side-active: var(--theme-sidebar-active);
+}
+
+/* A few rules in payroll.css use literal colours; route them through tokens too. */
+.hbtn,
+.dbtn {
+  color: var(--theme-primary-strong);
+}
+.sitems a.active {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--theme-sidebar-active) 40%, transparent);
+}
+.fm-go {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary) 25%, transparent);
+}
+dialog.fm {
+  box-shadow: var(--theme-modal-shadow);
+}
+dialog::backdrop,
+.app2.navopen .scrim {
+  background: var(--theme-modal-overlay);
+}
+.toast {
+  box-shadow: var(--theme-shadow-hover);
+}

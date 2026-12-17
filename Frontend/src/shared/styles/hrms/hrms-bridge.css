@@ -1,0 +1,541 @@
+/* =========================================================
+   PAYROLL → HRMS COMPONENT BRIDGE
+   The files next to this one are copied unchanged from HRMS-Frontend:
+     hrms-theme.css    ← shared/styles/hrms-theme.css   (cards, fields, buttons, status pills, tables, modals)
+     ui-components.css ← shared/styles/ui-components.css (SearchBar, Pagination, EmptyState, DataTable extras)
+     KpiCard.css       ← shared/components/ui/KpiCard.css
+     PageTitle.css     ← shared/components/layout/PageTitle.css (navy page band)
+     HrmsTabs.css      ← modules/Apar/styles/HrmsTabs.css
+   Payroll screens also use their own short class names (btn p / s / d, .fld, .callout, .grp, dialog.fm …),
+   often written straight into module markup. This file gives those classes the same values as their HRMS
+   counterparts, so every screen looks like HRMS without touching module code.
+   Load LAST (see main.jsx). Colours come from themes.css (blue / green) — never hard-code new ones here.
+   ========================================================= */
+
+/* ---------- Shell tokens used by PageTitle / KpiCard (copied from HRMS shared/theme/shell.css) ---------- */
+:root,
+[data-theme="blue"] {
+  --hx-surface: #faf9f6;
+  --hx-tx-on: #ffffff;
+  --hx-da: #c62727;
+  --hx-da-bg: #fef1f1;
+}
+[data-theme="green"] {
+  --hx-surface: var(--theme-surface);
+  --hx-tx-on: var(--theme-text-inverse);
+  --hx-da: var(--theme-danger);
+  --hx-da-bg: var(--theme-danger-soft);
+}
+
+/* HRMS loads themes.css after hrms-theme.css, so its flat primary button colour wins there. Same here. */
+.hrms-btn-primary,
+.btn.p {
+  background: var(--theme-button-primary-bg);
+  color: var(--theme-button-primary-text);
+}
+.hrms-btn-primary:hover,
+.btn.p:hover:not(:disabled) {
+  background: var(--theme-button-primary-hover);
+}
+
+/* =========================================================
+   PAGE  (HRMS .hrms-page + PageTitle band)
+   ========================================================= */
+main { background: var(--theme-page-bg); }
+.frame.hrms-page { max-width: none; margin: 0; border: 0; border-radius: 0; }
+.hrms-page > .fbody { padding: 0; max-width: none; }
+.hx-band .hx-band-icon svg { width: 20px; height: 20px; }
+.hx-band-actions button { display: inline-flex; align-items: center; cursor: pointer; }
+
+/* Section headings inside a screen read like HRMS section titles */
+.fbody h2 {
+  color: var(--hrms-green-dark);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.18px;
+}
+.fbody h3 { color: var(--hrms-text-strong); font-weight: 600; }
+
+/* =========================================================
+   BUTTONS  (HRMS .hrms-btn-*)
+   ========================================================= */
+.btn,
+.hbtn,
+.hbtn.ghost {
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+.btn:hover:not(:disabled),
+.hbtn:hover { transform: translateY(-1px); }
+
+/* plain / secondary → .hrms-btn-secondary */
+.btn,
+.btn.s,
+.hbtn,
+.hbtn.ghost {
+  background: var(--theme-field-bg);
+  color: var(--hrms-green-dark);
+  border-color: var(--theme-primary-border-soft);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.045);
+}
+.btn:hover:not(:disabled),
+.btn.s:hover:not(:disabled),
+.hbtn:hover,
+.hbtn.ghost:hover {
+  background: var(--theme-primary-soft);
+  border-color: var(--theme-primary-border-soft);
+}
+.hbtn svg { color: var(--theme-primary); }
+
+/* primary → .hrms-btn-primary */
+.btn.p {
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(15, 143, 111, 0.22);
+}
+.btn.p:hover:not(:disabled) { box-shadow: 0 13px 24px rgba(15, 143, 111, 0.28); }
+
+/* outline danger (Reject, Delete …) → HRMS .btn-outline-danger */
+.btn.d {
+  background: var(--theme-surface);
+  color: var(--theme-danger);
+  border-color: color-mix(in srgb, var(--theme-danger) 35%, white);
+  box-shadow: none;
+}
+.btn.d:hover:not(:disabled) {
+  background: var(--theme-danger-soft);
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.12);
+}
+
+/* solid danger → .hrms-btn-danger */
+.btn.dp {
+  background: linear-gradient(180deg, var(--theme-danger), var(--theme-danger));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.2);
+}
+.btn.dp:hover:not(:disabled) { background: var(--theme-danger); }
+
+.btn:disabled,
+.hrms-btn-primary:disabled,
+.hrms-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+label.btn { margin: 0; }
+.btn svg { flex: none; }
+
+/* =========================================================
+   STATUS PILLS  (HRMS StatusBadge)
+   ========================================================= */
+.hrms-status { gap: 0; line-height: 1.2; }
+.hrms-status-draft {
+  background: var(--theme-surface-soft);
+  color: var(--theme-text-secondary);
+  border-color: var(--theme-border-mid);
+}
+
+/* Callouts → tinted HRMS notes in the status palettes */
+.callout {
+  margin: 6px 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--theme-primary-border);
+  border-left: 3px solid var(--theme-primary);
+  border-radius: var(--hrms-radius-md);
+  background: var(--theme-primary-soft);
+  color: var(--hrms-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.callout.w { background: var(--hrms-process-bg); border-color: var(--hrms-process-border); border-left-color: var(--hrms-process-text); }
+.callout.b { background: var(--hrms-rejected-bg); border-color: var(--hrms-rejected-border); border-left-color: var(--hrms-rejected-text); }
+.callout.ok { background: var(--hrms-approved-bg); border-color: var(--hrms-approved-border); border-left-color: var(--hrms-approved-text); }
+
+/* =========================================================
+   CARDS  (HRMS .hrms-card)
+   ========================================================= */
+section.grp,
+fieldset.grp,
+.tpanel,
+.dpanel,
+.box,
+.pcf,
+.fhcard,
+.kpi,
+.dcard,
+.ccard {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+section.grp,
+fieldset.grp { padding: 14px 16px 16px; margin: 0 0 14px; }
+.tpanel { padding: 14px 16px 16px; margin-bottom: 16px; }
+.dcard:hover,
+.ccard:hover { border-color: var(--hrms-border-hover); box-shadow: var(--hrms-shadow-hover); }
+
+.grp-h.hrms-section-head { margin-bottom: 12px; }
+.grp-ico.hrms-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  box-shadow: 0 7px 16px color-mix(in srgb, var(--theme-primary) 11%, transparent);
+}
+.grp-h h3.hrms-section-title { flex: 1; margin: 0; }
+.grp-r { color: var(--hrms-muted); font-size: 12px; font-weight: 600; }
+.dpanel-h h2,
+.pcf-head h2 { color: var(--hrms-green-dark); font-size: 16px; font-weight: 600; }
+.fhcard-ico {
+  background: var(--theme-primary-soft-strong);
+  border-color: var(--theme-primary-border-soft);
+  color: var(--theme-primary);
+}
+
+/* summary strip → HRMS info tiles */
+.sum {
+  background: linear-gradient(180deg, var(--hrms-field-bg) 0%, var(--hrms-field-bg-2) 100%);
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-md);
+  box-shadow: none;
+}
+.sum div { color: var(--hrms-label); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+.sum b { color: var(--hrms-value); font-size: 14px; font-weight: 600; margin-top: 3px; }
+
+/* =========================================================
+   KPI TILES  (HRMS KpiCard) — in page flow, not overlapping the band
+   ========================================================= */
+.fbody .hx-kpis { margin: 0 0 18px; }
+button.hx-kpi {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+/* =========================================================
+   FORM FIELDS  (HRMS .hrms-field label / .hrms-input / .hrms-select / .hrms-textarea)
+   ========================================================= */
+.fld { gap: 5px; }
+/* Form and report labels: bold, near-black (also inside the Generate Report wizard) */
+.fld label,
+.fld .ilabel {
+  color: #111111 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.wiz .fld label,
+.wiz .ilabel { color: #111111 !important; font-weight: 700 !important; }
+.fld .ilabel svg { color: var(--theme-primary); }
+.fld .chk { color: #111111; font-weight: 700; }
+.rd-kv th { color: #111111; font-weight: 700; }
+.req { color: var(--theme-danger); }
+.fld input:not([type='checkbox']):not([type='radio']),
+.fld select,
+.fld textarea {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--hrms-text-strong);
+  background: var(--theme-field-bg);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.fld textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
+.fld input:disabled,
+.fld select:disabled,
+.fld textarea:disabled { opacity: 0.7; cursor: not-allowed; }
+.fld small { color: var(--hrms-muted); font-size: 11px; font-weight: 500; }
+.fld small.err { color: var(--theme-danger); font-size: 11px; font-weight: 600; }
+.fld.has-err input:not([type='checkbox']):not([type='radio']),
+.fld.has-err select,
+.fld.has-err textarea,
+.fld.has-err .lov { border-color: var(--theme-danger); }
+
+/* list of values → HRMS affixed input (field + tinted end cap) */
+.lov {
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 10px;
+  background: var(--theme-field-bg);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.lov:focus-within {
+  border-color: var(--theme-input-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-input-focus) 14%, transparent);
+}
+.fld .lov input,
+.fld .lov input:focus { border: 0 !important; box-shadow: none !important; background: transparent; }
+.lov > span[aria-hidden] {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--hrms-border-mid);
+  border-radius: 0;
+  padding: 0 11px;
+  background: var(--theme-surface-muted);
+  color: var(--theme-primary-hover);
+  font-weight: 600;
+  cursor: pointer;
+}
+.lov-list {
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-md);
+  box-shadow: var(--theme-shadow-card);
+  background: var(--theme-surface);
+  font-size: 13px;
+}
+.lov-list li.hi { background: var(--hrms-green-soft); }
+.lov-list li.sel { color: var(--theme-primary-hover); font-weight: 600; }
+.lov span.lovm-chip {
+  background: var(--theme-primary-soft-strong);
+  color: var(--theme-primary-hover);
+  border: 1px solid var(--theme-primary-border-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* read-only value → HRMS field tile */
+.ro {
+  min-height: 34px;
+  padding: 8px 10px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--hrms-field-bg) 0%, var(--hrms-field-bg-2) 100%);
+  color: var(--hrms-value);
+  font-size: 13px;
+  font-weight: 500;
+}
+.drop {
+  border: 1px dashed var(--hrms-border-mid);
+  border-radius: 10px;
+  background: var(--theme-field-bg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.drop:hover { border-color: var(--theme-primary); background: var(--theme-primary-soft); }
+.chk,
+.radios { color: var(--hrms-text) !important; font-size: 13px; }
+.radios input,
+.chk input,
+.hrms-table input[type='checkbox'] { accent-color: var(--theme-primary); }
+
+/* =========================================================
+   TABLES  (HRMS DataTable)
+   ========================================================= */
+.toolbar.htoolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.htoolbar .hrms-searchbar { flex: 0 1 340px; }
+.htoolbar .hrms-searchbar-input { font-family: inherit; }
+select.hrms-filter-btn { max-width: 240px; font-family: inherit; outline: none; }
+.tpanel .hrms-table-wrap { box-shadow: none; }
+.hrms-table-wrap.is-plain .hrms-table { min-width: 0; }
+.dpanel .hrms-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--hrms-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.hrms-table th.n,
+.hrms-table td.n { text-align: right; }
+.hrms-table th .thb {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.hrms-sort-icon { font-size: 10px; }
+.hrms-table th.ck,
+.hrms-table td.ck { width: 38px; }
+.hrms-table th.sno,
+.hrms-table td.sno { width: 56px; }
+.hrms-table td.empty { padding: 0; white-space: normal; }
+.hrms-table tr.clickable { cursor: pointer; }
+.hrms-table tr.sel td { background: var(--theme-primary-soft); }
+.hrms-table tbody tr:last-child td { border-bottom: 0; }
+.hrms-table tfoot td {
+  padding: 10px 11px;
+  background: var(--theme-surface-soft);
+  border-top: 1px solid var(--theme-primary-border);
+  color: var(--hrms-text-strong);
+  font-size: 12.8px;
+  font-weight: 600;
+}
+.hrms-table td input:not([type='checkbox']):not([type='radio']),
+.hrms-table td select {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 8px;
+  background: var(--theme-field-bg);
+  font-size: 12.8px;
+}
+.hrms-empty { padding: 32px 20px; }
+.hrms-empty-icon { color: var(--theme-primary); opacity: 0.6; }
+
+/* Hand-built tables in a few screens (attendance grid, report list) keep their markup inside .tw:
+   same wrap, header and row look as the HRMS DataTable. */
+.tw {
+  overflow-x: auto;
+  margin-bottom: 12px;
+  background: var(--theme-table-row-bg);
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-card);
+}
+.tw > table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.tw > table th {
+  background: var(--theme-table-header-bg);
+  color: var(--hrms-green-dark);
+  border-bottom: 1px solid var(--theme-primary-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tw > table td {
+  color: var(--theme-table-text);
+  font-size: 12.8px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--theme-table-divider);
+}
+.tw > table tbody tr:hover td { background: var(--theme-field-bg); }
+
+/* row actions (Edit, Delete …) → small HRMS secondary buttons */
+.act { display: flex; gap: 6px; }
+.act button {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--theme-primary-border-soft);
+  border-radius: 8px;
+  background: var(--theme-field-bg);
+  color: var(--hrms-green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.act button:hover:not(:disabled) { background: var(--theme-primary-soft); }
+.act button.d {
+  background: var(--theme-surface);
+  color: var(--theme-danger);
+  border-color: color-mix(in srgb, var(--theme-danger) 35%, white);
+}
+.act button.d:hover:not(:disabled) { background: var(--theme-danger-soft); }
+.act button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Icon-only action (for example Edit): a square button */
+.act button.ico { width: 28px; padding: 0; display: inline-grid; place-items: center; }
+.hrms-page-btn { font-family: inherit; }
+
+/* =========================================================
+   TABS  (HRMS HrmsTabs)
+   ========================================================= */
+.hrms-tabs { margin: 4px 0 14px; }
+.hrms-tab { font-family: inherit; }
+
+/* =========================================================
+   DIALOGS  (HRMS modal primitive: module-theme.css)
+   ========================================================= */
+dialog,
+dialog.fm {
+  border: 1px solid var(--theme-modal-border);
+  border-radius: var(--theme-radius-xl);
+  background: var(--theme-modal-bg);
+  box-shadow: var(--theme-modal-shadow);
+  color: var(--theme-text-primary);
+}
+dialog::backdrop { background: var(--theme-modal-overlay); backdrop-filter: blur(4px); }
+.fm-h {
+  padding: 16px 22px;
+  background: linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-primary-soft) 100%);
+  border-bottom: 1px solid var(--theme-border);
+}
+.fm-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--theme-primary-soft-strong);
+  border: 1px solid var(--theme-primary-border-soft);
+  color: var(--theme-primary);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--theme-primary) 10%, transparent);
+}
+.fm-t b { color: var(--theme-primary-hover); font-size: 19px; font-weight: 600; }
+.fm-t span { color: var(--theme-text-secondary); font-size: 13px; margin-top: 2px; }
+.fm-x {
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: var(--theme-surface);
+  color: var(--theme-text-primary);
+  padding: 4px;
+  display: flex;
+}
+.fm-x:hover { background: var(--theme-component-hover); }
+.fm-strip { background: var(--theme-field-bg); border-color: var(--theme-border); font-size: 13px; }
+.fm-b { padding: 18px 22px; }
+.fm-f {
+  padding: 12px 22px;
+  border-top: 1px solid var(--theme-border);
+  background: var(--theme-surface-soft);
+}
+
+/* Display order + Active on one row: the tick box sits right after the Display order input, centred on it
+   (shared row via subgrid), 16px apart, no border. */
+.fpair { display: grid; grid-template-columns: calc(50% - 16px) auto; justify-content: start; grid-template-rows: auto auto auto; column-gap: 32px; row-gap: 5px; }
+.grid.c2 > .fpair, .grid.c3 > .fpair { grid-column: span 1; }
+.fpair > .fld { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; row-gap: 5px; align-content: start; }
+.fpair > .fld.fchk::before { content: ''; }
+.fpair > .fld.fchk > .chk { min-height: 0; margin: 0; padding: 0; gap: 8px; align-items: center; align-self: center; border: 0; background: none; white-space: nowrap; cursor: pointer; }
+.fpair > .fld.fchk > small { max-width: 220px; }
+
+/* Table card (Table title=…): white card, title row with the Add button on the right, the table edge to edge,
+   then the record count and pagination — as on My Leave → Recent Leave Requests. */
+.tcard { background: var(--theme-surface, #fff); border-radius: 16px; box-shadow: var(--hrms-shadow-card); overflow: hidden; margin: 0 0 22px; padding: 0; }
+.tcard-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 24px; }
+.tcard-h h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--hrms-text-strong, #1e2228); }
+.tcard-r .btns { margin: 0; }
+/* A page hides the header's Back button while it shows its own way back (Salary structure, one structure open) */
+body.hide-hero-back .hx-band-actions .candidate-back-btn { display: none; }
+.hx-band-slot { display: contents; }
+/* Search box and filters in the card's title row (Table headTools), in place of the title */
+.tcard-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.tcard .hrms-table-wrap { border: 0; border-top: 1px solid var(--hrms-border); border-radius: 0; box-shadow: none; }
+.tcard .hrms-table th { padding: 13px 16px; font-size: 13px; }
+.tcard .hrms-table td { padding: 12px 16px; }
+.tcard .hrms-table td.empty { padding: 36px 16px; text-align: center; }
+.tcard .hrms-pagination { padding: 12px 16px; border-top: 1px solid var(--hrms-border); }

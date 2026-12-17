@@ -1,0 +1,1011 @@
+/* Theme tokens are owned by src/shared/theme/themes.css.
+   This file contains HRMS component rules only. */
+
+/* =========================================================
+   HRMS THEME SYSTEM
+   Base references: ReportPage + AssignHRPage
+   Rule: page-level CSS should handle layout only; this file owns
+   colors, cards, fields, buttons, tables, badges, modals and hover.
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE + HEADER
+   ========================================================= */
+
+.hrms-page {
+  min-height: calc(100vh - 60px);
+  padding: 14px 18px 18px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(15, 143, 111, 0.08),
+      transparent 32%
+    ),
+    linear-gradient(180deg, var(--theme-field-bg) 0%, var(--theme-page-bg) 46%, var(--theme-field-bg) 100%);
+  color: var(--hrms-text);
+}
+
+.hrms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(205, 238, 226, 0.9);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-sm);
+}
+
+.hrms-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hrms-header-icon,
+.hrms-icon-box {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--theme-primary-soft-strong), var(--theme-primary-soft-strong));
+  color: var(--hrms-green);
+  border: 1px solid var(--theme-primary-border-soft);
+  box-shadow: 0 6px 14px rgba(15, 143, 111, 0.1);
+}
+
+.hrms-page-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--hrms-text-strong);
+  letter-spacing: -0.45px;
+  line-height: 1.2;
+}
+
+.hrms-page-subtitle {
+  margin: 4px 0 0;
+  color: var(--hrms-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   CARDS + SECTIONS
+   ========================================================= */
+
+.hrms-card,
+.hrms-side-card {
+  position: relative;
+  /* overflow: hidden; */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 255, 255, 0.95)
+  );
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow:
+    var(--hrms-shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hrms-side-card {
+  overflow: hidden;
+}
+
+.hrms-card {
+  padding: 14px 16px 16px;
+}
+
+.hrms-side-card {
+  padding: 15px 16px 16px;
+}
+
+/* .hrms-card::before,
+.hrms-side-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--theme-primary-light) 0%, var(--theme-primary-light) 55%, var(--theme-primary-border-soft) 100%);
+  box-shadow:
+    0 0 10px rgba(17, 180, 138, 0.14),
+    0 0 20px rgba(17, 180, 138, 0.06);
+} */
+
+.hrms-card::after,
+.hrms-side-card::after {
+  content: "";
+  position: absolute;
+  top: -44px;
+  right: -52px;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 143, 111, 0.08),
+    transparent 68%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hrms-section-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hrms-section-title {
+  margin: 0;
+  color: var(--hrms-green-dark);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.18px;
+}
+
+.hrms-section-subtitle {
+  margin: 2px 0 0;
+  color: var(--hrms-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hrms-card-hover {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.hrms-card-hover:hover {
+  transform: translateY(-1px);
+  border-color: var(--hrms-border-hover);
+  box-shadow: var(--hrms-shadow-hover);
+}
+
+/* =========================================================
+   GRID + FIELDS
+   ========================================================= */
+
+.hrms-grid {
+  display: grid;
+  gap: 9px;
+}
+
+.hrms-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hrms-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hrms-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hrms-field,
+.hrms-info-tile {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 9px 10px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: var(--hrms-radius-md);
+  background: linear-gradient(
+    180deg,
+    var(--hrms-field-bg) 0%,
+    var(--hrms-field-bg-2) 100%
+  );
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.hrms-field:hover,
+.hrms-info-tile:hover {
+  transform: translateY(-1px);
+  border-color: var(--hrms-border-hover);
+  box-shadow: var(--hrms-shadow-hover);
+}
+
+.hrms-label,
+.hrms-field label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--hrms-label);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.hrms-value,
+.hrms-field p,
+.hrms-field strong {
+  margin: 0;
+  color: var(--hrms-value);
+  font-size: 13.2px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   INPUTS / TEXTAREAS
+   ========================================================= */
+
+.hrms-input,
+.hrms-select,
+.hrms-textarea,
+.hrms-field input,
+.hrms-field select,
+.hrms-field textarea {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--hrms-text-strong);
+  background: var(--theme-field-bg);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.hrms-textarea,
+.hrms-field textarea {
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.hrms-input:focus,
+.hrms-select:focus,
+.hrms-textarea:focus,
+.hrms-field input:focus,
+.hrms-field select:focus,
+.hrms-field textarea:focus {
+  border-color: var(--hrms-green);
+  box-shadow: 0 0 0 3px rgba(15, 143, 111, 0.13);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.hrms-btn,
+.hrms-btn-primary,
+.hrms-btn-secondary,
+.hrms-btn-danger {
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.hrms-btn:hover,
+.hrms-btn-primary:hover,
+.hrms-btn-secondary:hover,
+.hrms-btn-danger:hover {
+  transform: translateY(-1px);
+}
+
+.hrms-btn-primary {
+  background: linear-gradient(180deg, var(--hrms-green), var(--theme-primary-hover));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(15, 143, 111, 0.22);
+}
+
+.hrms-btn-primary:hover {
+  box-shadow: 0 13px 24px rgba(15, 143, 111, 0.28);
+}
+
+.hrms-btn-secondary {
+  background: var(--theme-field-bg);
+  color: var(--hrms-green-dark);
+  border-color: var(--theme-primary-border-soft);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.045);
+}
+
+.hrms-btn-secondary:hover {
+  background: var(--theme-primary-soft);
+  border-color: var(--theme-primary-border-soft);
+}
+
+.hrms-btn-danger {
+  background: linear-gradient(180deg, var(--theme-danger), var(--theme-danger));
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.2);
+}
+
+.hrms-btn-danger:hover {
+  background: linear-gradient(180deg, var(--theme-danger), var(--theme-danger));
+}
+
+/* =========================================================
+   STATUS + CHIPS
+   ========================================================= */
+
+.hrms-chip,
+.hrms-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hrms-chip {
+  background: var(--hrms-green-soft);
+  color: var(--hrms-green-dark);
+  border-color: var(--hrms-green-border);
+}
+
+.hrms-status-approved,
+.hrms-status-hr-approved {
+  background: var(--hrms-approved-bg);
+  color: var(--hrms-approved-text);
+  border-color: var(--hrms-approved-border);
+}
+
+.hrms-status-manager-approved {
+  background: var(--hrms-manager-bg);
+  color: var(--hrms-manager-text);
+  border-color: var(--hrms-manager-border);
+}
+
+.hrms-status-open {
+  background: var(--hrms-approved-bg);
+  color: var(--hrms-approved-text);
+  border-color: var(--hrms-approved-border);
+}
+
+.hrms-status-process,
+.hrms-status-pending {
+  background: var(--hrms-process-bg);
+  color: var(--hrms-process-text);
+  border-color: var(--hrms-process-border);
+}
+
+.hrms-status-rejected,
+.hrms-status-hr-rejected,
+.hrms-status-manager-rejected {
+  background: var(--hrms-rejected-bg);
+  color: var(--hrms-rejected-text);
+  border-color: var(--hrms-rejected-border);
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+/* 
+.hrms-table-wrap {
+  overflow: hidden;
+  background: var(--theme-table-row-bg);
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-card);
+}
+
+.hrms-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.hrms-table thead tr {
+  background: var(--theme-table-header-bg);
+}
+
+.hrms-table th {
+  padding: 10px 11px;
+  color: var(--hrms-green-dark);
+  background: var(--theme-table-header-bg);
+  border-bottom: 1px solid var(--theme-primary-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hrms-table td {
+  padding: 10px 11px;
+  color: var(--theme-table-text);
+  font-size: 12.8px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--theme-table-divider);
+  vertical-align: middle;
+  background: var(--theme-table-row-bg);
+  transition: background 0.14s ease;
+}
+
+.hrms-table tbody tr:hover td {
+  background: var(--theme-table-row-hover);
+} */
+
+.hrms-table-wrap {
+  overflow: hidden; /* radius/shadow ke liye rakha, jaisa tha */
+  background: var(--theme-table-row-bg);
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-card);
+}
+
+/* 👇 NEW — actual scroll yahan hoga */
+.hrms-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* wide reports scroll left-right inside the card, never the whole page */
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+
+.hrms-table {
+  width: 100%;
+  min-width: 720px; /* 👈 columns ko squeeze hone se rokta hai */
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums; /* digits line up in numeric columns */
+}
+
+.hrms-table thead tr {
+  background: var(--theme-table-header-bg);
+}
+
+.hrms-table th {
+  padding: 10px 11px;
+  color: var(--hrms-green-dark);
+  background: var(--theme-table-header-bg);
+  border-bottom: 1px solid var(--theme-primary-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hrms-table td {
+  padding: 10px 11px;
+  color: var(--theme-table-text);
+  font-size: 12.8px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--theme-table-divider);
+  vertical-align: middle;
+  background: var(--theme-table-row-bg);
+  transition: background 0.14s ease;
+  white-space: nowrap; /* 👈 add — text overlap/crumble rokta hai */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hrms-table tbody tr:hover td {
+  background: var(--theme-field-bg);
+}
+
+/* Invisible rows that pad out the last page so DataTable-based tables keep
+   the same body height as a full page, instead of shrinking when fewer
+   than `pageSize` rows remain. */
+.hrms-table .filler-row td {
+  padding: 10px 11px;
+  border: none;
+  color: transparent;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+.hrms-table .filler-row:hover td {
+  background: transparent;
+}
+
+/* Reason jaisi columns jo genuinely wrap honi chahiye */
+.hrms-td-wrap {
+  white-space: normal !important;
+}
+/* =========================================================
+   MODAL / POPUP
+   ========================================================= */
+
+.hrms-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--theme-modal-overlay);
+  backdrop-filter: blur(7px);
+}
+
+.hrms-modal-card {
+  width: min(390px, 100%);
+  text-align: center;
+  padding: 28px 26px 24px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(15, 143, 111, 0.12),
+      transparent 34%
+    ),
+    rgba(255, 255, 255, 0.98);
+  border: 1px solid var(--hrms-green-border);
+  box-shadow: var(--theme-modal-shadow);
+}
+
+.hrms-modal-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--theme-primary-soft-strong), var(--theme-success-soft));
+  color: var(--hrms-green);
+  border: 1px solid var(--theme-primary-soft-strong);
+  box-shadow: 0 12px 24px rgba(15, 143, 111, 0.18);
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.hrms-modal-icon--primary {
+  background: var(--theme-modal-icon-primary-bg);
+  color: var(--theme-modal-icon-primary-text);
+  border-color: var(--theme-modal-icon-primary-border);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--theme-modal-icon-primary-text) 18%, transparent);
+}
+
+.hrms-modal-icon--danger {
+  background: var(--theme-modal-icon-danger-bg);
+  color: var(--theme-modal-icon-danger-text);
+  border-color: var(--theme-modal-icon-danger-border);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--theme-modal-icon-danger-text) 18%, transparent);
+}
+
+.hrms-modal-icon--warning {
+  background: var(--theme-modal-icon-warning-bg);
+  color: var(--theme-modal-icon-warning-text);
+  border-color: var(--theme-modal-icon-warning-border);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--theme-modal-icon-warning-text) 18%, transparent);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .hrms-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hrms-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hrms-page {
+    padding: 12px 10px 18px;
+  }
+
+  .hrms-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hrms-grid-2,
+  .hrms-grid-3,
+  .hrms-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hrms-btn,
+  .hrms-btn-primary,
+  .hrms-btn-secondary,
+  .hrms-btn-danger {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   HRMS THEME V2 - DETAIL / FORM PAGE SYSTEM
+   Base reference: AssignHRPage
+   ========================================================= */
+
+/* Detail card aliases */
+.hrms-detail-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 255, 255, 0.94)
+  );
+  border: 1px solid var(--hrms-border);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hrms-detail-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--theme-primary-light) 0%, var(--theme-primary-light) 55%, var(--theme-primary-border-soft) 100%);
+  box-shadow:
+    0 0 10px rgba(17, 180, 138, 0.14),
+    0 0 20px rgba(17, 180, 138, 0.06);
+}
+
+.hrms-detail-card::after {
+  content: "";
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 96px;
+  height: 96px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 143, 111, 0.08),
+    transparent 68%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hrms-detail-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section title alias */
+.hrms-section-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hrms-section-row .hrms-icon-box,
+.hrms-section-row > span,
+.hrms-side-title > svg {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: var(--hrms-green);
+  background: linear-gradient(180deg, var(--theme-primary-soft-strong), var(--theme-primary-soft-strong));
+  border: 1px solid var(--theme-primary-border-soft);
+  border-radius: 9px;
+  box-shadow: 0 8px 18px rgba(15, 143, 111, 0.1);
+}
+
+/* Info fields */
+.hrms-info-field {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.hrms-info-field:hover {
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  border-color: var(--theme-primary-border-soft);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.045);
+  transform: translateY(-1px);
+}
+
+.hrms-info-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--theme-primary-soft-strong);
+  color: var(--hrms-green);
+  border: 1px solid var(--theme-primary-border-soft);
+}
+
+.hrms-info-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hrms-info-field strong,
+.hrms-info-value {
+  display: block;
+  min-width: 0;
+  color: var(--theme-text-primary);
+  font-size: 13.2px;
+  font-weight: 500;
+  line-height: 1.32;
+  word-break: break-word;
+}
+
+/* Content / highlight boxes */
+.hrms-content-box,
+.hrms-highlight-box,
+.hrms-remarks-box {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.hrms-content-box:hover,
+.hrms-highlight-box:hover,
+.hrms-remarks-box:hover {
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  border-color: var(--theme-primary-border-soft);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.045);
+  transform: translateY(-1px);
+}
+
+.hrms-content-box {
+  min-height: 58px;
+  padding: 10px 12px;
+  color: var(--theme-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hrms-highlight-box {
+  min-height: 48px;
+  padding: 9px 11px;
+}
+
+.hrms-highlight-box small,
+.hrms-remarks-box span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--hrms-label);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hrms-highlight-box strong {
+  display: block;
+  color: var(--theme-text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hrms-remarks-box {
+  padding: 10px 12px;
+}
+
+.hrms-remarks-box p {
+  margin: 0;
+  color: var(--theme-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Side form panel */
+.hrms-side-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 255, 255, 0.94)
+  );
+  border: 1px solid var(--hrms-border);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hrms-side-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--theme-primary-light) 0%, var(--theme-primary-light) 55%, var(--theme-primary-border-soft) 100%);
+  box-shadow:
+    0 0 10px rgba(17, 180, 138, 0.14),
+    0 0 20px rgba(17, 180, 138, 0.06);
+}
+
+.hrms-side-panel::after {
+  content: "";
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 96px;
+  height: 96px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 143, 111, 0.08),
+    transparent 68%
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hrms-form-stack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 9px;
+}
+
+.hrms-form-label {
+  display: grid;
+  gap: 5px;
+}
+
+.hrms-form-label > span {
+  display: block;
+  color: var(--hrms-label);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.hrms-side-panel select,
+.hrms-side-panel input,
+.hrms-side-panel textarea,
+.hrms-form-control {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--hrms-border-mid);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  color: var(--theme-text-primary);
+  font-size: 12.8px;
+  font-weight: 600;
+  padding: 8px 10px;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.hrms-side-panel textarea {
+  min-height: 60px;
+  resize: vertical;
+  line-height: 1.25;
+}
+
+.hrms-side-panel select:hover,
+.hrms-side-panel input:hover,
+.hrms-side-panel textarea:hover {
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+  border-color: var(--theme-primary-border-soft);
+}
+
+.hrms-side-panel select:focus,
+.hrms-side-panel input:focus,
+.hrms-side-panel textarea:focus {
+  border-color: var(--hrms-green);
+  box-shadow: 0 0 0 4px rgba(15, 143, 111, 0.12);
+  background: linear-gradient(180deg, var(--theme-surface-soft), var(--theme-surface-soft));
+}
+
+/* Success modal aliases */
+.hrms-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.hrms-success-card {
+  width: min(420px, 100%);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(205, 238, 226, 0.9);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 28px 90px rgba(15, 23, 42, 0.25);
+}
+
+.hrms-success-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--hrms-green-soft);
+  color: var(--hrms-green);
+  border: 1px solid var(--hrms-green-border);
+  font-size: 32px;
+  font-weight: 600;
+  box-shadow: 0 10px 22px rgba(15, 143, 111, 0.16);
+}
+
+.hrms-success-card h2 {
+  margin: 0 0 8px;
+  color: var(--hrms-text);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hrms-success-card p {
+  margin: 0 0 22px;
+  color: var(--hrms-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}

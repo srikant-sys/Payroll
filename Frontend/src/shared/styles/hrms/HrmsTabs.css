@@ -1,0 +1,406 @@
+/* =========================================================
+   HRMS TABS
+========================================================= */
+
+/* ---------------- Horizontal Tabs (unchanged) ---------------- */
+
+.hrms-tabs {
+  margin-bottom: 4px;
+}
+
+.hrms-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--hrms-border);
+  border-radius: var(--hrms-radius-lg);
+  box-shadow: var(--hrms-shadow-sm);
+}
+
+.hrms-tabs-row::-webkit-scrollbar {
+  height: 4px;
+}
+
+.hrms-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--hrms-radius-md);
+  background: transparent;
+  color: var(--hrms-label);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.hrms-tab:hover {
+  background: var(--hrms-field-bg);
+}
+
+.hrms-tab-icon {
+  display: inline-flex;
+  color: var(--hrms-placeholder);
+}
+
+.hrms-tab--active {
+  background: var(--hrms-green-soft);
+  border-color: var(--hrms-green-border);
+  color: var(--hrms-green-dark);
+}
+
+.hrms-tab--active .hrms-tab-icon {
+  color: var(--hrms-green);
+}
+
+.hrms-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hrms-tabs-track {
+  position: relative;
+  margin-top: 6px;
+  height: 3px;
+  background: var(--hrms-border);
+  border-radius: 999px;
+}
+
+.hrms-tabs-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--hrms-green);
+  border-radius: 999px;
+  transition: .2s ease;
+}
+
+/* =========================================================
+   Sidebar (auto when tabs > 10)
+   Shell = the layout column. It shrinks to the toggle's
+   width when collapsed, so the page content expands.
+========================================================= */
+
+.hrms-sidebar-shell {
+  --hrms-sidebar-w: 260px;
+  --hrms-sidebar-toggle: 36px;
+  --hrms-sidebar-gap: var(--hrms-gap, 20px);
+  /* Sticky offset is measured from the page's scroll container
+     (the area under the header), not the browser window. */
+  --hrms-sidebar-top: var(--hrms-sidebar-sticky-top, var(--hrms-sidebar-gap));
+
+  position: sticky;
+  top: var(--hrms-sidebar-top);
+  z-index: 30;
+  flex-shrink: 0;
+  width: var(--hrms-sidebar-w);
+  height: calc(100vh - var(--hrms-header-h, 72px) - var(--hrms-sidebar-gap) * 2);
+  transition: width .25s ease;
+}
+
+.hrms-sidebar-shell.is-collapsed {
+  width: var(--hrms-sidebar-toggle);
+  height: var(--hrms-sidebar-toggle);
+}
+
+/* ---------------- Floating toggle ---------------- */
+
+.hrms-sidebar-toggle {
+  position: absolute;
+  top: 10px;                                         /* centred on title row */
+  left: calc(100% - var(--hrms-sidebar-toggle) - 12px); /* inside panel padding */
+  z-index: 2;
+  width: var(--hrms-sidebar-toggle);
+  height: var(--hrms-sidebar-toggle);
+  padding: 0;
+  border: 1px solid var(--hrms-border);
+  border-radius: 10px;
+  background: #fff;
+  color: #334155;
+  box-shadow: var(--hrms-shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: left .25s ease, top .25s ease, background .16s ease;
+}
+
+.hrms-sidebar-shell.is-collapsed .hrms-sidebar-toggle {
+  top: 0;
+  left: 0;
+}
+
+.hrms-sidebar-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hrms-sidebar-toggle:hover {
+  background: #f8fafc;
+}
+
+.hrms-sidebar-toggle:focus-visible,
+.hrms-sidebar-item:focus-visible,
+.hrms-sidebar-add:focus-visible {
+  outline: 2px solid var(--hrms-green);
+  outline-offset: 2px;
+}
+
+/* ---------------- Panel ---------------- */
+
+.hrms-sidebar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 12px;
+  background: #fff;
+  border: 1px solid var(--hrms-border);
+  border-radius: 20px;
+  box-shadow: var(--hrms-shadow-sm);
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .2s ease .05s, visibility 0s;
+}
+
+/* Fixed inner width so text doesn't reflow while the shell animates */
+.hrms-sidebar > * {
+  min-width: calc(var(--hrms-sidebar-w) - 26px);
+}
+
+.hrms-sidebar-shell.is-collapsed .hrms-sidebar {
+  opacity: 0;
+  visibility: hidden;          /* also removes items from tab order */
+  pointer-events: none;
+  transition: opacity .12s ease, visibility 0s linear .12s;
+}
+
+.hrms-sidebar-title {
+  flex-shrink: 0;
+  padding: 0 50px 0 6px;       /* keep clear of the toggle */
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #516886;
+  letter-spacing: .08em;
+}
+
+/* Scrollable list — takes remaining height */
+
+.hrms-sidebar-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+/* Groups */
+
+.hrms-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hrms-sidebar-group + .hrms-sidebar-group {
+  margin-top: 10px;
+}
+
+.hrms-sidebar-group-title {
+  flex-shrink: 0;
+  padding: 6px 12px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #516886;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hrms-sidebar-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hrms-sidebar-list::-webkit-scrollbar-thumb {
+  background: #c8d8d5;
+  border-radius: 999px;
+}
+
+/* Items */
+
+.hrms-sidebar-item {
+  width: 100%;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--hrms-label);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+
+.hrms-sidebar-item:hover {
+  background: var(--hrms-field-bg);
+}
+
+.hrms-sidebar-item.active {
+  background: var(--hrms-green-soft);
+  color: var(--hrms-green-dark);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--hrms-green);
+}
+
+.hrms-sidebar-item.active .hrms-tab-icon {
+  color: var(--hrms-green);
+}
+
+.hrms-sidebar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hrms-sidebar-label {
+  text-align: left;
+  line-height: 1.35;
+}
+
+.hrms-sidebar-badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Add button — pinned to the bottom */
+
+.hrms-sidebar-add {
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: 12px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--hrms-green-border);
+  background: #fff;
+  color: var(--hrms-green-dark);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background .16s ease;
+}
+
+.hrms-sidebar-add:hover {
+  background: var(--hrms-green-soft);
+}
+
+.hrms-sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================================
+   Mobile — sidebar becomes an off-canvas drawer.
+   The layout column stays 42px wide, so content never shrinks.
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .hrms-sidebar-shell {
+    --hrms-sidebar-w: min(280px, 85vw);
+  }
+
+  .hrms-sidebar-shell,
+  .hrms-sidebar-shell.is-collapsed {
+    width: var(--hrms-sidebar-toggle);
+    height: var(--hrms-sidebar-toggle);
+  }
+
+  .hrms-sidebar {
+    position: fixed;
+    top: var(--hrms-header-h, 72px);
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    width: var(--hrms-sidebar-w);
+    height: auto;
+    border-radius: 0 20px 20px 0;
+    border-left: none;
+    transform: translateX(0);
+    transition: transform .25s ease, visibility 0s;
+  }
+
+  .hrms-sidebar-shell.is-collapsed .hrms-sidebar {
+    opacity: 1;
+    transform: translateX(-100%);
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+
+  .hrms-sidebar-shell.is-open .hrms-sidebar-toggle {
+    position: fixed;
+    top: calc(var(--hrms-header-h, 72px) + 10px);
+    left: calc(var(--hrms-sidebar-w) - var(--hrms-sidebar-toggle) - 12px);
+    z-index: 1002;
+  }
+
+  .hrms-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--hrms-header-h, 72px) 0 0 0;
+    z-index: 1000;
+    background: rgba(15,23,42,.35);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .hrms-tab-label {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hrms-sidebar-shell,
+  .hrms-sidebar,
+  .hrms-sidebar-toggle {
+    transition: none !important;
+  }
+}
